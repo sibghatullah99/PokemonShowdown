@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "showdownmind"
+version = "0.1.0"
+description = "A course project: AI agents for local Pokemon Showdown battles."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  {name = "M. Usman Saleem"},
+  {name = "Mian M. Sibghatullah Saeed"},
+]
+
+[project.optional-dependencies]
+dashboard = ["streamlit>=1.40", "plotly>=5.24"]
+showdown = ["poke-env>=0.10"]
+science = ["numpy>=2.0", "scipy>=1.14"]
+dev = ["pytest>=8.0", "ruff>=0.8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.setuptools.packages.find]
+include = ["showdownmind*"]
+
