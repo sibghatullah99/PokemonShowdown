@@ -30,7 +30,7 @@ The source proposal and guide are retained in this repository for traceability.
 | 6. Integration/UI | poke-env adapter and Streamlit dashboard | Local live-battle demo |
 | 7. Evaluation | 100+ battle tournaments and ablations | Reproducible charts, CI, and Elo |
 
-## Quick start (Milestone 1)
+## Quick start (Milestone 2)
 
 Use Python 3.11 or newer. No third-party packages are required for the current
 milestone.
@@ -54,6 +54,9 @@ The look-ahead simulator will intentionally simplify complex abilities, items,
 and move effects. It is a teaching project focused on AI techniques, not a full
 replacement for Pokemon Showdown's battle engine. All battle experiments will
 run against a local server, never public matchmaking.
+
+Milestone 2 models chance as hit/miss branches and uses a simplified sequential
+reply model for search. Milestone 3 adds a Nash solver for simultaneous moves.
 
 ## Layout
 

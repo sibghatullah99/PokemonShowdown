@@ -1,6 +1,6 @@
 """Run a framework-free smoke demo for Milestone 1."""
 
-from showdownmind.agents import MaxDamageAgent, RandomAgent
+from showdownmind.agents import ExpectiminimaxAgent, MaxDamageAgent, RandomAgent
 from showdownmind.core.types import Action, BattleState, Combatant
 
 
@@ -20,7 +20,7 @@ def sample_state() -> BattleState:
 
 def main() -> None:
     state = sample_state()
-    for agent in (RandomAgent(seed=42), MaxDamageAgent()):
+    for agent in (RandomAgent(seed=42), MaxDamageAgent(), ExpectiminimaxAgent(max_depth=2)):
         decision = agent.choose_action(state)
         print(f"{agent.name}: {decision.action.identifier} — {decision.rationale}")
 
