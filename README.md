@@ -56,7 +56,9 @@ replacement for Pokemon Showdown's battle engine. All battle experiments will
 run against a local server, never public matchmaking.
 
 Milestone 2 models chance as hit/miss branches and uses a simplified sequential
-reply model for search. Milestone 3 adds a Nash solver for simultaneous moves.
+reply model for search. Milestone 3 adds a Nash solver for simultaneous moves;
+the payoff matrix and both mixed strategies are retained with each decision for
+the future dashboard heatmap.
 
 ## Layout
 

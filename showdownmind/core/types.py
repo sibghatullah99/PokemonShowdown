@@ -79,4 +79,5 @@ class Decision:
     rationale: str
     probabilities: Mapping[str, float] = field(default_factory=dict)
     metrics: Mapping[str, float | int] = field(default_factory=dict)
+    context: Mapping[str, object] = field(default_factory=dict)
 
