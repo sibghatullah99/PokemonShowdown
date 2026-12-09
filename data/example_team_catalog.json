@@ -1,0 +1,11 @@
+[
+  {"name": "Garchomp", "types": ["ground", "dragon"], "coverage": ["fire", "electric", "poison", "rock", "steel"], "weaknesses": ["ice", "dragon", "fairy"]},
+  {"name": "Corviknight", "types": ["flying", "steel"], "coverage": ["grass", "bug", "fighting"], "weaknesses": ["electric", "fire"]},
+  {"name": "Rotom-Wash", "types": ["electric", "water"], "coverage": ["water", "flying", "ground"], "weaknesses": ["grass"]},
+  {"name": "Amoonguss", "types": ["grass", "poison"], "coverage": ["water", "fairy", "grass"], "weaknesses": ["fire", "ice", "flying", "psychic"]},
+  {"name": "Volcarona", "types": ["fire", "bug"], "coverage": ["grass", "steel", "psychic", "dark"], "weaknesses": ["rock", "water", "flying"]},
+  {"name": "Iron Valiant", "types": ["fairy", "fighting"], "coverage": ["dark", "dragon", "normal", "steel"], "weaknesses": ["poison", "steel", "flying", "psychic", "fairy"]},
+  {"name": "Great Tusk", "types": ["ground", "fighting"], "coverage": ["electric", "rock", "steel", "dark"], "weaknesses": ["water", "grass", "ice", "flying", "psychic", "fairy"]},
+  {"name": "Dragapult", "types": ["dragon", "ghost"], "coverage": ["ghost", "psychic", "dragon"], "weaknesses": ["ice", "ghost", "dragon", "dark", "fairy"]},
+  {"name": "Kingambit", "types": ["dark", "steel"], "coverage": ["ghost", "psychic", "fairy"], "weaknesses": ["fire", "ground", "fighting"]}
+]

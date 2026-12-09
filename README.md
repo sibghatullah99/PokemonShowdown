@@ -65,6 +65,10 @@ opponent's broad plan (stall, setup, or offense). The included JSON prior is a
 small offline example; substitute a versioned Smogon usage export for real
 experiments.
 
+Milestone 5 adds a CSP team builder with MRV/forward checking and a linear
+TD(lambda) learner. The learner is deliberately small and explainable: it tunes
+the same HP, status, and boost ideas used by the hand-built evaluator.
+
 ## Layout
 
 ```text
