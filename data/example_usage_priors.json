@@ -1,0 +1,10 @@
+{
+  "garchomp": {
+    "moves": {"earthquake": 0.40, "dragonclaw": 0.25, "swordsdance": 0.20, "stealthrock": 0.15},
+    "items": {"leftovers": 0.45, "choicescarf": 0.30, "lifeorb": 0.25}
+  },
+  "corviknight": {
+    "moves": {"roost": 0.35, "defog": 0.25, "bravebird": 0.20, "uturn": 0.20},
+    "items": {"leftovers": 0.70, "rockyhelmet": 0.20, "heavydutyboots": 0.10}
+  }
+}

@@ -60,6 +60,11 @@ reply model for search. Milestone 3 adds a Nash solver for simultaneous moves;
 the payoff matrix and both mixed strategies are retained with each decision for
 the future dashboard heatmap.
 
+Milestone 4 adds Bayesian hidden move/item beliefs and an HMM over the
+opponent's broad plan (stall, setup, or offense). The included JSON prior is a
+small offline example; substitute a versioned Smogon usage export for real
+experiments.
+
 ## Layout
 
 ```text
