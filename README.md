@@ -28,7 +28,7 @@ The source proposal and guide are retained in this repository for traceability.
 | 4. Opponent model | Bayesian beliefs and HMM plans | Beliefs update after observations |
 | 5. Learning/team | CSP teams and TD(lambda) | Legal teams and saved learned weights |
 | 6. Integration/UI | poke-env adapter and Streamlit dashboard | Local live-battle demo |
-| 7. Evaluation | 100+ battle tournaments and ablations | Reproducible charts, CI, and Elo |
+| 7. Evaluation | Seeded tournaments and supported agent/search ablations | JSON/CSV results, win-rate intervals, Elo, and SVG charts |
 
 ## Quick start (Milestone 2)
 
@@ -80,6 +80,28 @@ The dashboard runs in demo mode without a server. For local battles, install
 `.[showdown]`, start your own Showdown server, and use
 `showdownmind.integration.build_local_player(...)`. The adapter has no
 public-server configuration.
+
+## Tournament evaluation (Milestone 7)
+
+Run a reproducible round-robin with 100 games per pairing (600 games for the
+four-agent roster), then write a leaderboard and SVG charts:
+
+```powershell
+python -m showdownmind.experiments.run_tournament --battles 100 --seed 2026 --output results/tournament
+```
+
+Run the supported baseline and search-depth comparisons:
+
+```powershell
+python -m showdownmind.experiments.run_tournament --ablations --battles 100 --seed 2026 --output results/ablations
+```
+
+The runner records every game seed and outcome in `tournament.json`, writes
+`leaderboard.csv`, and generates `win_rates.svg` (95% Wilson intervals) and
+`elo.svg`. These tournaments use the project's deliberately simplified
+synthetic 1v1 environment, not live Showdown battles. See
+[`docs/milestone-7-evaluation.md`](docs/milestone-7-evaluation.md) for the
+scope and interpretation of these results.
 
 ## Layout
 

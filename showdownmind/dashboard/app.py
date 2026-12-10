@@ -1,11 +1,22 @@
 """Run with: streamlit run showdownmind/dashboard/app.py"""
 
+import csv
+from pathlib import Path
+from typing import Mapping
+
 from showdownmind.dashboard.sample_data import demo_snapshot
 
 
 def _bars(st, title: str, values: dict[str, float]) -> None:
     st.subheader(title)
     st.bar_chart(values, horizontal=True) if values else st.info("No observations yet.")
+
+
+def _leaderboard(path: Path, fallback: tuple[Mapping[str, object], ...]) -> list[Mapping[str, object]]:
+    if not path.exists():
+        return list(fallback)
+    with path.open(newline="", encoding="utf-8") as stream:
+        return list(csv.DictReader(stream))
 
 
 def main() -> None:
@@ -44,7 +55,13 @@ def main() -> None:
         _bars(st, "Our Nash mixed strategy", dict(snapshot.action_probabilities))
         st.json(dict(snapshot.search_metrics))
     with results:
-        st.dataframe(list(snapshot.leaderboard), hide_index=True)
+        st.subheader("Tournament leaderboard")
+        st.dataframe(_leaderboard(Path("results/tournament/leaderboard.csv"), snapshot.leaderboard), hide_index=True)
+        ablation_path = Path("results/ablations/leaderboard.csv")
+        if ablation_path.exists():
+            st.subheader("Ablation results")
+            st.dataframe(_leaderboard(ablation_path, ()), hide_index=True)
+        st.caption("SVG charts and per-battle records are in the corresponding results folders.")
 
 
 if __name__ == "__main__":

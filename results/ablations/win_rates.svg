@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="246" viewBox="0 0 760 246">
+<style>text{font:14px sans-serif;fill:#222}.title{font-size:20px;font-weight:bold}.bar{fill:#3b82f6}.ci{stroke:#111;stroke-width:2}</style>
+<rect width="100%" height="100%" fill="white"/>
+<text x="20" y="34" class="title">Tournament score (95% Wilson interval)</text>
+<text x="198" y="80" text-anchor="end">Expectiminimax depth 1</text>
+<rect class="bar" x="210" y="62" width="220.5" height="22"/>
+<line class="ci" x1="403.4" y1="73" x2="458.2" y2="73"/>
+<text x="437.5" y="79">0.45</text>
+<text x="198" y="124" text-anchor="end">Max-Damage</text>
+<rect class="bar" x="210" y="106" width="202.5" height="22"/>
+<line class="ci" x1="385.9" y1="117" x2="440.2" y2="117"/>
+<text x="419.5" y="123">0.41</text>
+<text x="198" y="168" text-anchor="end">Expectiminimax depth 3</text>
+<rect class="bar" x="210" y="150" width="138.8" height="22"/>
+<line class="ci" x1="325.3" y1="161" x2="375.0" y2="161"/>
+<text x="355.8" y="167">0.28</text>
+<text x="198" y="212" text-anchor="end">Nash Mixed-Strategy</text>
+<rect class="bar" x="210" y="194" width="184.6" height="22"/>
+<line class="ci" x1="368.6" y1="205" x2="422.0" y2="205"/>
+<text x="401.6" y="211">0.38</text>
+</svg>
