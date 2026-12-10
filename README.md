@@ -69,6 +69,18 @@ Milestone 5 adds a CSP team builder with MRV/forward checking and a linear
 TD(lambda) learner. The learner is deliberately small and explainable: it tunes
 the same HP, status, and boost ideas used by the hand-built evaluator.
 
+## Dashboard and local integration (Milestone 6)
+
+```powershell
+pip install -e ".[dashboard]"
+streamlit run showdownmind/dashboard/app.py
+```
+
+The dashboard runs in demo mode without a server. For local battles, install
+`.[showdown]`, start your own Showdown server, and use
+`showdownmind.integration.build_local_player(...)`. The adapter has no
+public-server configuration.
+
 ## Layout
 
 ```text
