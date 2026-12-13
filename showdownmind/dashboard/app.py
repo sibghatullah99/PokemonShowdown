@@ -106,14 +106,16 @@ def _style(st) -> None:
         [data-testid="stAppViewContainer"] .main .block-container { max-width:1420px; padding:0 2.4vw 5rem; }
         h1,h2,h3 { color:#f4f5fb; font-family:'Orbitron',sans-serif !important; letter-spacing:-.035em; }
         .stMarkdown, .stMarkdown p, label, [data-testid="stCaptionContainer"] { color:#bac1d2; }
-        .site-nav { position:fixed; top:0;left:0;right:0;z-index:999;display:flex;justify-content:space-between;align-items:center;
-          gap:1rem;min-height:68px;padding:.55rem clamp(.7rem,3vw,2rem);
+        html { scroll-behavior:smooth;scroll-padding-top:112px; }
+        .site-nav { position:fixed; top:2.65rem;left:0;right:0;z-index:2147483000;display:flex;justify-content:space-between;align-items:center;
+          gap:1rem;min-height:68px;padding:.55rem clamp(110px,9vw,140px) .55rem clamp(.7rem,3vw,2rem);pointer-events:auto;
           background:#090a13eF; border-bottom:1px solid #ffffff14; backdrop-filter:blur(18px); }
-        .site-brand { display:flex; align-items:center; gap:.65rem; white-space:nowrap; color:#fff; text-decoration:none; font:700 .9rem 'Orbitron',sans-serif; letter-spacing:.08em; }
+        .site-brand { display:flex;align-items:center;gap:.65rem;white-space:nowrap;color:#fff!important;text-decoration:none!important;border:0!important;font:700 .9rem 'Orbitron',sans-serif;letter-spacing:.08em; }
         .site-links { display:flex; align-items:center; gap:clamp(.6rem,2vw,1.8rem); }
-        .site-links a { color:#c6cbda; text-decoration:none; font-size:.83rem; font-weight:600; transition:color .2s; }
-        .site-links a:hover { color:#ff73ad; }
-        .site-links .nav-cta { padding:.58rem .95rem; border-radius:999px; color:#fff; background:linear-gradient(135deg,#ff6e9f,#ec3f81); }
+        .site-links a { display:inline-flex;align-items:center;min-height:44px;position:relative;z-index:1;color:#c6cbda!important;text-decoration:none!important;border:0!important;font-size:.83rem;font-weight:600;transition:color .2s; }
+        .site-links a:hover { color:#ff73ad!important; }
+        .site-links a:focus-visible,.site-brand:focus-visible,.hero-action:focus-visible { outline:2px solid #ffb7d4;outline-offset:3px;border-radius:8px; }
+        .hero-action { text-decoration:none!important;border:0!important; }
         .pokeball-mark { position:relative; display:inline-block; width:25px; height:25px; border:2px solid #f6f7fb; border-radius:50%;
           background:linear-gradient(#f25262 0 47%,#25283a 47% 54%,#f6f7fb 54%); box-shadow:0 0 14px #f2526260; }
         .pokeball-mark:after { content:''; position:absolute; width:7px;height:7px;left:7px;top:7px;border:2px solid #25283a;border-radius:50%;background:#f6f7fb; }
@@ -141,7 +143,7 @@ def _style(st) -> None:
         .hero-action { position:absolute;z-index:4;left:50%;bottom:5%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:.55rem;
           padding:.78rem 1.25rem;border-radius:999px;background:linear-gradient(135deg,#f55291,#d92c72);color:#fff;text-decoration:none;font-weight:700;box-shadow:0 10px 32px #e6448555; }
         .hero-scroll { position:absolute;z-index:4;left:50%;bottom:1.1%;transform:translateX(-50%);color:#939bb1;font-size:.64rem;letter-spacing:.18em;text-transform:uppercase; }
-        .page-section { padding:2.4rem 0 2.8rem; border-bottom:1px solid #ffffff13; scroll-margin-top:100px; }
+        .page-section { padding:2.4rem 0 2.8rem;border-bottom:1px solid #ffffff13;scroll-margin-top:112px; }
         .section-head { margin-bottom:1.3rem; }
         .section-kicker { color:#fb79ad;font:600 .7rem 'Orbitron',sans-serif;letter-spacing:.16em;text-transform:uppercase; }
         .section-kicker:before { content:'';display:inline-block;vertical-align:-2px;width:11px;height:11px;margin-right:.55rem;border:1px solid #fff;border-radius:50%;background:linear-gradient(#f25262 0 44%,#222637 44% 56%,#fff 56%);box-shadow:0 0 10px #f2526255; }
@@ -183,7 +185,7 @@ def _style(st) -> None:
         .stSelectbox label,.stNumberInput label,.stRadio label { color:#d0d5df!important; }
         [data-baseweb="select"]>div,[data-testid="stNumberInput"] input { background:#101522;color:#eff1f6;border-color:#ffffff22; }
         [data-testid="stDataFrame"] { border:1px solid #ffffff18; }
-        @media(max-width:800px) { .site-nav { flex-wrap:wrap;justify-content:center; }.site-brand { width:100%;justify-content:center; }.site-links { flex-wrap:wrap;justify-content:center;gap:.55rem 1rem; }
+        @media(max-width:800px) { .site-nav { top:2.4rem;flex-wrap:wrap;justify-content:center;gap:.1rem;min-height:76px;padding:.35rem .6rem; }.site-brand { width:100%;justify-content:center;font-size:.74rem; }.site-links { flex-wrap:wrap;justify-content:center;gap:0 .85rem; }.site-links a { min-height:44px;font-size:.69rem; }
           .cosmic-hero { height:78svh;min-height:570px; }.hero-wordmark { font-size:15vw; }.hero-pika-wrap { width:min(66vw,330px);top:43%; }
           .hero-copy { bottom:15%;font-size:.9rem; }.hero-eyebrow { top:11%;font-size:.62rem; }.hero-wordmark-sub { top:52%;letter-spacing:.2em; }.hero-planet.one { right:5%;width:62px;height:62px; }
           .arena-fighter { min-height:290px;padding:.8rem; }.arena-sprite { height:145px; }.arena-sprite img { width:145px;height:140px; }.arena-versus { padding-top:7rem; } }
@@ -507,8 +509,7 @@ def main() -> None:
     hero_html = f"""<nav class="site-nav" aria-label="Main navigation">
           <a class="site-brand" href="#home"><span class="pokeball-mark"></span><span>SHOWDOWNMIND</span></a>
           <div class="site-links"><a href="#home">Home</a><a href="#battle">Battle Arena</a>
-            <a href="#coach">AI Insights</a><a href="#lab">Agent Lab</a><a href="#results">Results</a>
-            <a class="nav-cta" href="#battle">Enter the arena</a></div>
+            <a href="#coach">AI Insights</a><a href="#lab">Agent Lab</a><a href="#results">Results</a></div>
         </nav>
         <section class="cosmic-hero" id="home" aria-label="ShowdownMind cosmic hero">
           <div class="cosmic-nebula"></div><div class="hero-planet one"></div><div class="hero-ring"></div><div class="hero-planet two"></div>
