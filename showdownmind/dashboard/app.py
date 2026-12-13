@@ -102,13 +102,13 @@ def _style(st) -> None:
         """<style>
         @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Orbitron:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
         .stApp { background:#070811; color:#eef1f8; font-family:'Plus Jakarta Sans',sans-serif; }
-        [data-testid="stHeader"] { background:transparent; }
+        [data-testid="stHeader"] { display:none!important; }
         [data-testid="stAppViewContainer"] .main .block-container { max-width:1420px; padding:0 2.4vw 5rem; }
         h1,h2,h3 { color:#f4f5fb; font-family:'Orbitron',sans-serif !important; letter-spacing:-.035em; }
         .stMarkdown, .stMarkdown p, label, [data-testid="stCaptionContainer"] { color:#bac1d2; }
-        html { scroll-behavior:smooth;scroll-padding-top:112px; }
-        .site-nav { position:fixed; top:2.65rem;left:0;right:0;z-index:2147483000;display:flex;justify-content:space-between;align-items:center;
-          gap:1rem;min-height:68px;padding:.55rem clamp(110px,9vw,140px) .55rem clamp(.7rem,3vw,2rem);pointer-events:auto;
+        html { scroll-behavior:smooth;scroll-padding-top:88px; }
+        .site-nav { position:fixed;top:0;left:0;right:0;z-index:2147483000;display:flex;justify-content:space-between;align-items:center;
+          gap:1rem;min-height:68px;padding:.55rem clamp(.8rem,3vw,2rem);pointer-events:auto;
           background:#090a13eF; border-bottom:1px solid #ffffff14; backdrop-filter:blur(18px); }
         .site-brand { display:flex;align-items:center;gap:.65rem;white-space:nowrap;color:#fff!important;text-decoration:none!important;border:0!important;font:700 .9rem 'Orbitron',sans-serif;letter-spacing:.08em; }
         .site-links { display:flex; align-items:center; gap:clamp(.6rem,2vw,1.8rem); }
@@ -143,7 +143,7 @@ def _style(st) -> None:
         .hero-action { position:absolute;z-index:4;left:50%;bottom:5%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:.55rem;
           padding:.78rem 1.25rem;border-radius:999px;background:linear-gradient(135deg,#f55291,#d92c72);color:#fff;text-decoration:none;font-weight:700;box-shadow:0 10px 32px #e6448555; }
         .hero-scroll { position:absolute;z-index:4;left:50%;bottom:1.1%;transform:translateX(-50%);color:#939bb1;font-size:.64rem;letter-spacing:.18em;text-transform:uppercase; }
-        .page-section { padding:2.4rem 0 2.8rem;border-bottom:1px solid #ffffff13;scroll-margin-top:112px; }
+        .page-section { padding:2.4rem 0 2.8rem;border-bottom:1px solid #ffffff13;scroll-margin-top:88px; }
         .section-head { margin-bottom:1.3rem; }
         .section-kicker { color:#fb79ad;font:600 .7rem 'Orbitron',sans-serif;letter-spacing:.16em;text-transform:uppercase; }
         .section-kicker:before { content:'';display:inline-block;vertical-align:-2px;width:11px;height:11px;margin-right:.55rem;border:1px solid #fff;border-radius:50%;background:linear-gradient(#f25262 0 44%,#222637 44% 56%,#fff 56%);box-shadow:0 0 10px #f2526255; }
@@ -185,7 +185,7 @@ def _style(st) -> None:
         .stSelectbox label,.stNumberInput label,.stRadio label { color:#d0d5df!important; }
         [data-baseweb="select"]>div,[data-testid="stNumberInput"] input { background:#101522;color:#eff1f6;border-color:#ffffff22; }
         [data-testid="stDataFrame"] { border:1px solid #ffffff18; }
-        @media(max-width:800px) { .site-nav { top:2.4rem;flex-wrap:wrap;justify-content:center;gap:.1rem;min-height:76px;padding:.35rem .6rem; }.site-brand { width:100%;justify-content:center;font-size:.74rem; }.site-links { flex-wrap:wrap;justify-content:center;gap:0 .85rem; }.site-links a { min-height:44px;font-size:.69rem; }
+        @media(max-width:800px) { .site-nav { top:0;flex-wrap:wrap;justify-content:center;gap:.1rem;min-height:76px;padding:.35rem .6rem; }.site-brand { width:100%;justify-content:center;font-size:.74rem; }.site-links { flex-wrap:wrap;justify-content:center;gap:0 .85rem; }.site-links a { min-height:44px;font-size:.69rem; }
           .cosmic-hero { height:78svh;min-height:570px; }.hero-wordmark { font-size:15vw; }.hero-pika-wrap { width:min(66vw,330px);top:43%; }
           .hero-copy { bottom:15%;font-size:.9rem; }.hero-eyebrow { top:11%;font-size:.62rem; }.hero-wordmark-sub { top:52%;letter-spacing:.2em; }.hero-planet.one { right:5%;width:62px;height:62px; }
           .arena-fighter { min-height:290px;padding:.8rem; }.arena-sprite { height:145px; }.arena-sprite img { width:145px;height:140px; }.arena-versus { padding-top:7rem; } }
