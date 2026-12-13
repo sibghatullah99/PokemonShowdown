@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import csv
+import base64
 import html
 import json
 import random
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -22,11 +24,11 @@ ARENA_ACTIONS = (
 )
 ARENA_MOVES = {"quick": "Quick Jab", "heavy": "Power Strike", "precise": "Sure Shot"}
 ARENA_SPECIES = {
-    "Pikachu": ("⚡", "Electric type"),
-    "Charizard": ("🔥", "Fire type"),
-    "Garchomp": ("🦈", "Dragon type"),
-    "Gengar": ("👻", "Ghost type"),
-    "Lucario": ("🥊", "Fighting type"),
+    "Pikachu": ("Electric", 25),
+    "Charizard": ("Fire / Flying", 6),
+    "Garchomp": ("Dragon / Ground", 445),
+    "Gengar": ("Ghost / Poison", 94),
+    "Lucario": ("Fighting / Steel", 448),
 }
 
 
@@ -51,6 +53,13 @@ def _agent_specs() -> dict[str, AgentSpec]:
     return {spec.name: spec for spec in default_roster()}
 
 
+@lru_cache(maxsize=10)
+def _artwork_data(name: str) -> str:
+    """Embed bundled transparent artwork so it renders without an image server."""
+    path = ROOT / "showdownmind" / "dashboard" / "assets" / f"{name.lower()}.png"
+    return base64.b64encode(path.read_bytes()).decode("ascii")
+
+
 def _metric_row(st, snapshot) -> None:
     first, second, third = st.columns(3)
     with first:
@@ -68,11 +77,17 @@ def _combatant(st, name: str, hp: int, maximum: int, status: str | None, boosts:
     safe_name = html.escape(name)
     letter = html.escape(name[:1].upper())
     color = "#1da77a" if ours else "#ef883c"
+    art_name = "rotom-wash" if name.lower() == "rotom-wash" else name.lower().replace(" ", "-")
+    art_path = ROOT / "showdownmind" / "dashboard" / "assets" / f"{art_name}.png"
+    avatar = (
+        f'<img src="data:image/png;base64,{_artwork_data(art_name)}" alt="">'
+        if art_path.exists() else letter
+    )
     status_text = html.escape((status or "Healthy").replace("brn", "Burned").replace("par", "Paralyzed"))
     boost_text = html.escape(" · ".join(f"{key.upper()} +{value}" for key, value in boosts.items() if value) or "No boosts")
     st.markdown(
         f"""<div class="fighter">
-          <div class="fighter-top"><div class="fighter-avatar" style="--fighter:{color}">{letter}</div>
+          <div class="fighter-top"><div class="fighter-avatar" style="--fighter:{color}">{avatar}</div>
             <div><div class="fighter-label">{'YOUR POKÉMON' if ours else 'OPPONENT'}</div>
             <div class="fighter-name">{safe_name}</div><div class="fighter-status">{status_text} <span>·</span> {boost_text}</div></div>
             <div class="fighter-hp"><strong>{percent}%</strong><small>{hp} / {maximum} HP</small></div>
@@ -85,86 +100,94 @@ def _combatant(st, name: str, hp: int, maximum: int, status: str | None, boosts:
 def _style(st) -> None:
     st.markdown(
         """<style>
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
-        .stApp { background:linear-gradient(180deg,#fffdf6 0%,#f7f8ef 100%); color:#20313a; }
+        @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Orbitron:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+        .stApp { background:#070811; color:#eef1f8; font-family:'Plus Jakarta Sans',sans-serif; }
         [data-testid="stHeader"] { background:transparent; }
-        [data-testid="stAppViewContainer"] .main .block-container { max-width:1320px; padding-top:1.6rem; padding-bottom:3rem; }
-        html, body, [class*="css"] { font-family:'DM Sans',sans-serif; }
-        h1,h2,h3,.hero-title { font-family:'Space Grotesk',sans-serif !important; letter-spacing:-.035em; color:#20313a; }
-        .stMarkdown, .stMarkdown p, label, [data-testid="stCaptionContainer"] { color:#485a5e; }
-        .hero { min-height:230px; position:relative; overflow:hidden; display:grid; grid-template-columns:1.1fr .9fr;
-          align-items:center; padding:1.5rem 2rem; border:1px solid #d9e9dc; border-radius:25px;
-          background:linear-gradient(112deg,#fff5d7 0%,#fff9ea 47%,#e0f5e9 100%);
-          box-shadow:0 16px 45px #426d4d12; margin-bottom:1.15rem; }
-        .hero-copy-block { position:relative; z-index:2; }
-        .hero-kicker { color:#e47732; font-size:.76rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; }
-        .hero-title { color:#20313a; font-size:2.5rem; font-weight:700; margin:.35rem 0 .2rem; }
-        .hero-copy { color:#546569; font-size:1rem; margin:0; max-width:440px; }
-        .live-pill { display:inline-flex; align-items:center; gap:.4rem; color:#286b53; background:#dff4e6;
-          border:1px solid #bce6cb; padding:.38rem .72rem; border-radius:100px; font-weight:700; font-size:.75rem; }
-        .hero-scene { height:200px; position:relative; align-self:stretch; overflow:hidden; border-radius:19px;
-          background:linear-gradient(#c8edfa 0%,#e6f8e9 74%,#a9d892 75%,#8ac678 100%); }
-        .hero-sun { position:absolute; width:62px; height:62px; border-radius:50%; right:14%; top:12%; background:#ffd465; box-shadow:0 0 40px #ffd46580; }
-        .hero-cloud { position:absolute; width:74px; height:22px; border-radius:30px; background:#ffffffc9; top:27%; left:17%; }
-        .hero-cloud:before,.hero-cloud:after { content:''; position:absolute; background:#ffffffd9; border-radius:50%; }
-        .hero-cloud:before { width:28px;height:28px;left:12px;top:-12px; }.hero-cloud:after { width:36px;height:36px;right:9px;top:-19px; }
-        .hero-hill { position:absolute; bottom:25%; width:65%; height:35%; border-radius:50% 50% 0 0; background:#a3d78e; }
-        .hero-hill.back { right:-10%; bottom:27%; background:#b8e3a2; }
-        .hero-hill.front { left:-15%; }
-        .hero-path { position:absolute; bottom:-43%; left:37%; width:38%; height:80%; border-radius:50%; transform:rotate(-12deg); background:#f5d99c; }
-        .hero-pikachu { position:absolute; z-index:3; width:82px; height:82px; object-fit:contain; bottom:14%; left:12%;
-          image-rendering:pixelated; filter:drop-shadow(0 7px 4px #46653b45); animation:pikachu-wander 8s ease-in-out infinite alternate; }
-        @keyframes pikachu-wander { 0% { left:10%; transform:translateY(0) scaleX(1); } 45% { transform:translateY(-5px) scaleX(1); } 50% { transform:translateY(0) scaleX(-1); } 100% { left:70%; transform:translateY(-2px) scaleX(-1); } }
-        .fighter { background:#fff; border:1px solid #e4e9df; border-radius:18px; padding:1.1rem 1.25rem; margin:.35rem 0 .8rem; box-shadow:0 8px 25px #2945340a; }
-        .fighter-top { display:flex; align-items:center; gap:.95rem; }
-        .fighter-avatar { width:54px; height:54px; flex:none; border-radius:17px; display:grid; place-items:center;
-          background:linear-gradient(145deg,var(--fighter),#fff1c2); color:white; font:700 1.45rem 'Space Grotesk'; box-shadow:0 7px 20px #426d4d20; }
-        .fighter-label { color:#73817d; font-size:.66rem; font-weight:700; letter-spacing:.13em; }
-        .fighter-name { color:#20313a; font:600 1.28rem 'Space Grotesk'; margin-top:.08rem; }
-        .fighter-status { color:#60706c; font-size:.76rem; margin-top:.12rem; }
-        .fighter-status span { color:#8b9a91; padding:0 .2rem; }
-        .fighter-hp { margin-left:auto; text-align:right; display:flex; flex-direction:column; }
-        .fighter-hp strong { color:#20313a; font:600 1.12rem 'Space Grotesk'; }
-        .fighter-hp small { color:#73817d; font-size:.72rem; }
-        .hp-track { width:100%; height:9px; margin-top:1rem; border-radius:20px; overflow:hidden; background:#e9eee7; }
-        .hp-fill { height:100%; border-radius:20px; background:linear-gradient(90deg,#28a978,#82cb5a); }
-        .hp-fill.opponent { background:linear-gradient(90deg,#f18a3c,#f5c34e); }
-        .decision { border-left:3px solid #e98b3b; padding:.15rem 0 .15rem 1rem; margin:.75rem 0; color:#35474a; }
-        .decision-label { color:#bc622d; font-size:.68rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; margin-bottom:.3rem; }
-        div[data-testid="stMetric"] { background:#fff; padding:.85rem 1rem; border:1px solid #e3e9df; border-radius:16px; box-shadow:0 6px 18px #29453409; }
-        div[data-testid="stMetricLabel"] { color:#64766f; }
-        div[data-testid="stMetricValue"] { color:#20313a; font-family:'Space Grotesk',sans-serif; }
-        div[data-testid="stTabs"] button { font-weight:600; color:#43534e; }
-        div[data-testid="stExpander"] { border:1px solid #dfe7dc; border-radius:14px; background:#ffffffc9; }
-        .section-label { color:#697974; font-size:.7rem; font-weight:700; letter-spacing:.13em; text-transform:uppercase; margin:.5rem 0 .65rem; }
-        .stButton > button[kind="primary"] { border:0; font-weight:700; background:#ee8d3d; color:#fff; }
-        .arena-fighter { min-height:320px; padding:1.05rem 1.15rem; border-radius:21px;
-          background:radial-gradient(ellipse at 50% 38%,#ffffffb8,transparent 63%),linear-gradient(145deg,#ffffff,#f1f7ed);
-          border:1px solid #dfe8db; box-shadow:0 12px 32px #426d4d12; }
-        .arena-meta { display:flex; justify-content:space-between; gap:.5rem; color:#718079; font-size:.72rem; }
-        .arena-sprite { height:155px; display:flex; align-items:center; justify-content:center; }
-        .arena-sprite img { width:150px;height:145px;object-fit:contain;filter:drop-shadow(0 12px 8px #52684930); }
-        .arena-sprite-right img { transform:scaleX(-1); }
-        .arena-sprite-left { animation:arena-lunge-left .55s ease both; }
-        .arena-sprite-right { animation:arena-lunge-right .55s ease both; }
-        @keyframes arena-lunge-left { 50% { transform:translateX(18px) scale(1.06); } }
-        @keyframes arena-lunge-right { 50% { transform:translateX(-18px) scale(1.06); } }
-        .arena-name { color:#20313a; font:700 1.5rem 'Space Grotesk'; }
-        .arena-hp-caption { display:flex; justify-content:space-between; color:#65766f; font-size:.77rem; margin-top:.8rem; }
-        .arena-hp-caption b { color:#344644; }
-        .arena-hp-track { background:#e6ece3; border-radius:20px; height:11px; overflow:hidden; margin:.4rem 0 .75rem; }
-        .arena-hp-fill { height:100%; border-radius:20px; background:linear-gradient(90deg,#2eaa79,#83ca58); transition:width .65s cubic-bezier(.2,.8,.2,1); }
-        .arena-hp-fill.low { background:linear-gradient(90deg,#e35f45,#f2ad44); }
-        .arena-move { min-height:1.15rem; color:#ad642e; font-size:.75rem; font-weight:700; }
-        .arena-versus { text-align:center; padding-top:8.5rem; color:#e68136; font:700 1.5rem 'Space Grotesk'; filter:drop-shadow(0 0 15px #f2c46a66); }
-        .arena-turn { padding:.8rem 1rem; margin:.45rem 0; border-radius:12px; color:#566963; background:#fff; border:1px solid #e1e8df; }
-        .arena-turn b { color:#b85c2c; }
-        @media (max-width: 800px) {
-          .hero { grid-template-columns:1fr; padding:1.25rem; }.hero-scene { height:160px; margin-top:1rem; }
-          .arena-fighter { min-height:275px; padding:.8rem; }.arena-sprite { height:125px; }
-          .arena-sprite img { width:118px;height:118px; }.arena-versus { padding-top:7rem; }
-        }
-        @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
+        [data-testid="stAppViewContainer"] .main .block-container { max-width:1420px; padding:0 2.4vw 5rem; }
+        h1,h2,h3 { color:#f4f5fb; font-family:'Orbitron',sans-serif !important; letter-spacing:-.035em; }
+        .stMarkdown, .stMarkdown p, label, [data-testid="stCaptionContainer"] { color:#bac1d2; }
+        .site-nav { position:fixed; top:0;left:0;right:0;z-index:999;display:flex;justify-content:space-between;align-items:center;
+          gap:1rem;min-height:68px;padding:.55rem clamp(.7rem,3vw,2rem);
+          background:#090a13eF; border-bottom:1px solid #ffffff14; backdrop-filter:blur(18px); }
+        .site-brand { display:flex; align-items:center; gap:.65rem; white-space:nowrap; color:#fff; text-decoration:none; font:700 .9rem 'Orbitron',sans-serif; letter-spacing:.08em; }
+        .site-links { display:flex; align-items:center; gap:clamp(.6rem,2vw,1.8rem); }
+        .site-links a { color:#c6cbda; text-decoration:none; font-size:.83rem; font-weight:600; transition:color .2s; }
+        .site-links a:hover { color:#ff73ad; }
+        .site-links .nav-cta { padding:.58rem .95rem; border-radius:999px; color:#fff; background:linear-gradient(135deg,#ff6e9f,#ec3f81); }
+        .pokeball-mark { position:relative; display:inline-block; width:25px; height:25px; border:2px solid #f6f7fb; border-radius:50%;
+          background:linear-gradient(#f25262 0 47%,#25283a 47% 54%,#f6f7fb 54%); box-shadow:0 0 14px #f2526260; }
+        .pokeball-mark:after { content:''; position:absolute; width:7px;height:7px;left:7px;top:7px;border:2px solid #25283a;border-radius:50%;background:#f6f7fb; }
+        .cosmic-hero { position:relative; isolation:isolate; overflow:hidden; width:100vw; margin-left:calc(50% - 50vw); height:min(92svh,1000px); min-height:620px;
+          background:radial-gradient(ellipse at 50% 44%,#25263f 0,#131624 38%,#090a14 75%,#070811 100%); }
+        .cosmic-hero:before { content:''; position:absolute; inset:0; z-index:-1; opacity:.8;
+          background-image:radial-gradient(2px 2px at 12% 19%,#fff 45%,transparent 70%),radial-gradient(1px 1px at 26% 68%,#9dd9f6 55%,transparent 75%),radial-gradient(2px 2px at 85% 28%,#fff 45%,transparent 70%),radial-gradient(1px 1px at 74% 78%,#ffd2e1 55%,transparent 75%),radial-gradient(1px 1px at 57% 13%,#fff 55%,transparent 75%),radial-gradient(2px 2px at 92% 63%,#a8dcff 50%,transparent 75%); background-size:370px 280px; }
+        .cosmic-nebula { position:absolute; inset:-15%; z-index:-1; background:radial-gradient(ellipse at 17% 40%,#e4488025,transparent 33%),radial-gradient(ellipse at 81% 52%,#e0a94320,transparent 31%),radial-gradient(ellipse at 50% 100%,#287caa25,transparent 45%); filter:blur(12px); }
+        .hero-planet { position:absolute; border-radius:50%; pointer-events:none; }
+        .hero-planet.one { width:95px;height:95px;right:9%;top:24%;background:radial-gradient(circle at 34% 30%,#ffca83,#e77653 52%,#7e3850);box-shadow:0 0 55px #f48d6950; }
+        .hero-planet.two { width:34px;height:34px;left:13%;top:28%;background:radial-gradient(circle at 35% 30%,#b6e7ed,#4c84a2);box-shadow:0 0 35px #6bc9ef40; }
+        .hero-ring { position:absolute;width:150px;height:37px;right:7%;top:30%;border:1px solid #f8c69c77;border-radius:50%;transform:rotate(-22deg); }
+        .hero-wordmark { position:absolute; left:50%; top:43%; width:96%; transform:translate(-50%,-50%); text-align:center;
+          white-space:nowrap; font:400 clamp(4rem,13.6vw,12.6rem)/.85 'Archivo Black',sans-serif; letter-spacing:-.075em; pointer-events:none; }
+        .hero-wordmark.back { z-index:1; color:transparent; background:linear-gradient(105deg,#fff1f6,#ff83b6 50%,#f2b34b); background-clip:text; -webkit-background-clip:text;
+          filter:drop-shadow(0 0 34px #f6539855); mask-image:radial-gradient(ellipse 25% 90% at 50% 50%,transparent 45%,#000 100%); }
+        .hero-wordmark.front { z-index:3; color:transparent; -webkit-text-stroke:1.4px #ffacd2b5; text-shadow:0 0 30px #f861a633; }
+        .hero-wordmark-sub { position:absolute;z-index:4;left:50%;top:53%;transform:translateX(-50%);color:#ffd4e5;font:600 clamp(.65rem,1.15vw,.9rem) 'Orbitron',sans-serif;letter-spacing:.36em;white-space:nowrap;text-shadow:0 2px 12px #000; }
+        .hero-pika-wrap { position:absolute; z-index:2; left:50%; top:44%; width:clamp(220px,35vw,430px); aspect-ratio:1; transform:translate(-50%,-50%); animation:pika-drift 12s ease-in-out infinite; }
+        .hero-pika-wrap:after { content:'';position:absolute;left:22%;right:22%;bottom:10%;height:12%;background:#05060a9c;filter:blur(19px);border-radius:50%; }
+        .hero-pikachu { position:relative;z-index:1;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 24px 35px #000a) drop-shadow(0 0 28px #f8c84b55); }
+        @keyframes pika-drift { 0%,100% { transform:translate(-50%,-48%) rotate(-4deg); } 27% { transform:translate(calc(-50% + 10vw),calc(-50% - 17px)) rotate(3deg); } 58% { transform:translate(calc(-50% - 12vw),calc(-50% + 7px)) rotate(-2deg); } 82% { transform:translate(calc(-50% + 16vw),calc(-50% - 9px)) rotate(4deg); } }
+        .hero-copy { position:absolute;z-index:4;left:50%;bottom:13%;transform:translateX(-50%);width:min(92%,720px);text-align:center;color:#e5e8f1!important;font-size:1rem;line-height:1.7;text-shadow:0 2px 16px #000; }
+        .hero-eyebrow { position:absolute;z-index:4;top:14%;left:50%;transform:translateX(-50%);color:#ffc0d9;font:600 .74rem 'Orbitron',sans-serif;letter-spacing:.2em;text-align:center;white-space:nowrap; }
+        .hero-action { position:absolute;z-index:4;left:50%;bottom:5%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:.55rem;
+          padding:.78rem 1.25rem;border-radius:999px;background:linear-gradient(135deg,#f55291,#d92c72);color:#fff;text-decoration:none;font-weight:700;box-shadow:0 10px 32px #e6448555; }
+        .hero-scroll { position:absolute;z-index:4;left:50%;bottom:1.1%;transform:translateX(-50%);color:#939bb1;font-size:.64rem;letter-spacing:.18em;text-transform:uppercase; }
+        .page-section { padding:2.4rem 0 2.8rem; border-bottom:1px solid #ffffff13; scroll-margin-top:100px; }
+        .section-head { margin-bottom:1.3rem; }
+        .section-kicker { color:#fb79ad;font:600 .7rem 'Orbitron',sans-serif;letter-spacing:.16em;text-transform:uppercase; }
+        .section-kicker:before { content:'';display:inline-block;vertical-align:-2px;width:11px;height:11px;margin-right:.55rem;border:1px solid #fff;border-radius:50%;background:linear-gradient(#f25262 0 44%,#222637 44% 56%,#fff 56%);box-shadow:0 0 10px #f2526255; }
+        .site-footer { display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.75rem;padding:2rem .5rem 0;color:#70798e;font-size:.68rem;letter-spacing:.06em; }
+        .site-footer a { color:#ff83b3;text-decoration:none; }
+        .site-footer .pokeball-mark { width:17px;height:17px; }.site-footer .pokeball-mark:after { width:5px;height:5px;left:4px;top:4px;border-width:1.5px; }
+        .section-title { margin:.4rem 0;color:#f3f4f8;font:700 clamp(1.4rem,3vw,2.1rem) 'Orbitron',sans-serif; }
+        .section-copy { color:#aeb6ca;font-size:.92rem; }
+        .fighter { background:linear-gradient(145deg,#111522,#0d111d);border:1px solid #ffffff17;border-radius:18px;padding:1.1rem 1.25rem;margin:.35rem 0 .8rem; }
+        .fighter-top { display:flex;align-items:center;gap:.95rem; }
+        .fighter-avatar { width:54px;height:54px;flex:none;border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,var(--fighter),#262739);color:white;font:700 1.45rem 'Orbitron'; }
+        .fighter-avatar img { width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 3px #0006); }
+        .fighter-label { color:#9099af;font-size:.66rem;font-weight:700;letter-spacing:.13em; }
+        .fighter-name { color:#f5f5f8;font:600 1.28rem 'Orbitron';margin-top:.08rem; }
+        .fighter-status { color:#aeb6c8;font-size:.76rem;margin-top:.12rem; }
+        .fighter-status span { color:#687287;padding:0 .2rem; }
+        .fighter-hp { margin-left:auto;text-align:right;display:flex;flex-direction:column; }
+        .fighter-hp strong { color:#f5f5f8;font:600 1.12rem 'Orbitron'; }.fighter-hp small { color:#9ca5b9;font-size:.72rem; }
+        .hp-track { width:100%;height:9px;margin-top:1rem;border-radius:20px;overflow:hidden;background:#242a3a; }
+        .hp-fill { height:100%;border-radius:20px;background:linear-gradient(90deg,#39d6a0,#d7e65a); }.hp-fill.opponent { background:linear-gradient(90deg,#ff766d,#ffc15e); }
+        .decision { border-left:3px solid #fb669e;padding:.15rem 0 .15rem 1rem;margin:.75rem 0;color:#dce0e9; }.decision-label { color:#ff82b1;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.3rem; }
+        div[data-testid="stMetric"] { background:#111522;padding:.85rem 1rem;border:1px solid #ffffff17;border-radius:16px; }
+        div[data-testid="stMetricLabel"] { color:#aab3c6; }div[data-testid="stMetricValue"] { color:#f5f5f8;font-family:'Orbitron',sans-serif; }
+        div[data-testid="stExpander"] { border:1px solid #ffffff20;border-radius:14px;background:#0c101c; }
+        .section-label { color:#929bb1;font-size:.7rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin:.5rem 0 .65rem; }
+        .stButton > button[kind="primary"] { border:0;font-weight:700;background:#f34e8a;color:#fff; }
+        .arena-fighter { min-height:340px;padding:1.05rem 1.15rem;border-radius:21px;background:radial-gradient(ellipse at 50% 38%,#28314a 0,transparent 66%),linear-gradient(145deg,#121725,#0d111c);border:1px solid #ffffff1b; }
+        .arena-meta { display:flex;justify-content:space-between;gap:.5rem;color:#a0a9bd;font-size:.72rem; }
+        .arena-sprite { height:185px;display:flex;align-items:center;justify-content:center; }
+        .arena-sprite img { width:185px;height:175px;object-fit:contain;filter:drop-shadow(0 16px 16px #0009); }
+        .arena-sprite-left img { transform:scaleX(-1); }.arena-sprite-left { animation:arena-lunge-left .55s ease both; }.arena-sprite-right { animation:arena-lunge-right .55s ease both; }
+        @keyframes arena-lunge-left { 50% { transform:translateX(18px) scale(1.06); } }@keyframes arena-lunge-right { 50% { transform:translateX(-18px) scale(1.06); } }
+        .arena-name { color:#f4f5f8;font:700 1.5rem 'Orbitron'; }.arena-hp-caption { display:flex;justify-content:space-between;color:#aab2c4;font-size:.77rem;margin-top:.8rem; }
+        .arena-hp-caption b { color:#e8eaf1; }.arena-hp-track { background:#252b3a;border-radius:20px;height:11px;overflow:hidden;margin:.4rem 0 .75rem; }
+        .arena-hp-fill { height:100%;border-radius:20px;background:linear-gradient(90deg,#21c995,#b7dd5b);transition:width .65s cubic-bezier(.2,.8,.2,1); }
+        .arena-hp-fill.low { background:linear-gradient(90deg,#ed586a,#f4ad52); }.arena-move { min-height:1.15rem;color:#ffc277;font-size:.75rem;font-weight:700; }
+        .arena-versus { text-align:center;padding-top:9rem;color:#ff80ae;font:700 1.4rem 'Orbitron';filter:drop-shadow(0 0 15px #f45f9755); }
+        .arena-turn { padding:.8rem 1rem;margin:.45rem 0;border-radius:12px;color:#c3c9d6;background:#101522;border:1px solid #ffffff19; }.arena-turn b { color:#ffd16f; }
+        .stSelectbox label,.stNumberInput label,.stRadio label { color:#d0d5df!important; }
+        [data-baseweb="select"]>div,[data-testid="stNumberInput"] input { background:#101522;color:#eff1f6;border-color:#ffffff22; }
+        [data-testid="stDataFrame"] { border:1px solid #ffffff18; }
+        @media(max-width:800px) { .site-nav { flex-wrap:wrap;justify-content:center; }.site-brand { width:100%;justify-content:center; }.site-links { flex-wrap:wrap;justify-content:center;gap:.55rem 1rem; }
+          .cosmic-hero { height:78svh;min-height:570px; }.hero-wordmark { font-size:15vw; }.hero-pika-wrap { width:min(66vw,330px);top:43%; }
+          .hero-copy { bottom:15%;font-size:.9rem; }.hero-eyebrow { top:11%;font-size:.62rem; }.hero-wordmark-sub { top:52%;letter-spacing:.2em; }.hero-planet.one { right:5%;width:62px;height:62px; }
+          .arena-fighter { min-height:290px;padding:.8rem; }.arena-sprite { height:145px; }.arena-sprite img { width:145px;height:140px; }.arena-versus { padding-top:7rem; } }
+        @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important; } }
         </style>""",
         unsafe_allow_html=True,
     )
@@ -292,9 +315,7 @@ def _advance_arena(st, signature: tuple[object, ...], roster: Mapping[str, Agent
 
 
 def _arena_fighter(st, name: str, agent_name: str, hp: int, *, left: bool, move: str = "") -> None:
-    _, type_name = ARENA_SPECIES[name]
-    sprite_side = "ani-back" if left else "ani"
-    sprite_url = f"https://play.pokemonshowdown.com/sprites/{sprite_side}/{name.lower()}.gif"
+    type_name, _ = ARENA_SPECIES[name]
     percent = round(100 * hp / 240)
     alignment = "left" if left else "right"
     sprite = "arena-sprite-left" if left else "arena-sprite-right"
@@ -302,7 +323,7 @@ def _arena_fighter(st, name: str, agent_name: str, hp: int, *, left: bool, move:
     st.markdown(
         f"""<div class="arena-fighter" style="text-align:{alignment}">
           <div class="arena-meta"><span>{html.escape(agent_name)}</span><span>{type_name}</span></div>
-          <div class="arena-sprite {sprite}"><img src="{sprite_url}" alt="Animated {html.escape(name)} sprite"></div>
+          <div class="arena-sprite {sprite}"><img src="data:image/png;base64,{_artwork_data(name)}" alt="Official artwork of {html.escape(name)}"></div>
           <div class="arena-name">{html.escape(name)}</div>
           <div class="arena-hp-caption"><b>{percent}% HP</b><span>{hp} / 240</span></div>
           <div class="arena-hp-track"><div class="arena-hp-fill {'low' if percent < 30 else ''}" style="width:{percent}%"></div></div>
@@ -480,33 +501,40 @@ def main() -> None:
     except ImportError as error:
         raise SystemExit('Install the dashboard extra: pip install -e ".[dashboard]"') from error
 
-    st.set_page_config(page_title="ShowdownMind | Battle Lab", page_icon="⚡", layout="wide")
+    st.set_page_config(page_title="ShowdownMind | Pokémon Battle Lab", page_icon="⚡", layout="wide")
     _style(st)
     snapshot = demo_snapshot()
-    st.markdown(
-        """<div class="hero">
-          <div class="hero-copy-block"><span class="live-pill">● BATTLE LAB · DEMO</span>
-            <div class="hero-kicker" style="margin-top:.9rem">Pokémon AI · Gen 9 singles</div>
-            <div class="hero-title">Every move makes a story.</div>
-            <p class="hero-copy">Meet your Pokémon, pick two AI minds, and watch the battle unfold one turn at a time.</p>
-          </div>
-          <div class="hero-scene" aria-label="Pikachu wandering across a sunny grassy landscape">
-            <div class="hero-sun"></div><div class="hero-cloud"></div>
-            <div class="hero-hill back"></div><div class="hero-hill front"></div><div class="hero-path"></div>
-            <img class="hero-pikachu" src="https://play.pokemonshowdown.com/sprites/ani/pikachu.gif" alt="Pikachu wandering through the scene">
-          </div>
-        </div>""",
-        unsafe_allow_html=True,
-    )
-    arena, coach, lab, results = st.tabs(["⚔️  Battle arena", "🧠  Coach view", "🧪  Agent lab", "🏆  Results"])
-    with arena:
-        _show_arena(st)
-    with coach:
-        _show_battle(st, snapshot)
-    with lab:
-        _show_ai_lab(st)
-    with results:
-        _show_results(st)
+    hero_html = f"""<nav class="site-nav" aria-label="Main navigation">
+          <a class="site-brand" href="#home"><span class="pokeball-mark"></span><span>SHOWDOWNMIND</span></a>
+          <div class="site-links"><a href="#home">Home</a><a href="#battle">Battle Arena</a>
+            <a href="#coach">AI Insights</a><a href="#lab">Agent Lab</a><a href="#results">Results</a>
+            <a class="nav-cta" href="#battle">Enter the arena</a></div>
+        </nav>
+        <section class="cosmic-hero" id="home" aria-label="ShowdownMind cosmic hero">
+          <div class="cosmic-nebula"></div><div class="hero-planet one"></div><div class="hero-ring"></div><div class="hero-planet two"></div>
+          <div class="hero-wordmark back">SHOWDOWN</div>
+          <div class="hero-pika-wrap"><img class="hero-pikachu" src="data:image/png;base64,{_artwork_data('pikachu')}" alt="Pikachu drifting across the ShowdownMind hero"></div>
+          <div class="hero-wordmark front">SHOWDOWN</div>
+          <div class="hero-wordmark-sub">POKÉMON BATTLE INTELLIGENCE</div>
+          <div class="hero-eyebrow">A LITTLE STRATEGY. A LOT OF SPARK.</div>
+          <p class="hero-copy">Step into the battle lab. Watch Pikachu drift through the stars, then see competing AI minds choose their next move.</p>
+          <a class="hero-action" href="#battle"><span class="pokeball-mark"></span> Explore the battle arena</a>
+          <div class="hero-scroll">Scroll to explore</div>
+        </section>"""
+    st.markdown(hero_html, unsafe_allow_html=True)
+
+    st.markdown('<div id="battle" class="page-section"><div class="section-head"><div class="section-kicker">CHOOSE YOUR DUEL</div><h2 class="section-title">Battle Arena</h2><p class="section-copy">Pick your Pokémon and AI rivals. Advance turn by turn or let the battle play out.</p></div></div>', unsafe_allow_html=True)
+    _show_arena(st)
+
+    st.markdown('<div id="coach" class="page-section"><div class="section-head"><div class="section-kicker">READ THE BATTLE</div><h2 class="section-title">AI Insights</h2><p class="section-copy">See the recommendation, shifting win chance, and the reasoning behind a decision.</p></div></div>', unsafe_allow_html=True)
+    _show_battle(st, snapshot)
+
+    st.markdown('<div id="lab" class="page-section"><div class="section-head"><div class="section-kicker">PIT THE ENGINES</div><h2 class="section-title">Agent Lab</h2><p class="section-copy">Run a seeded match between two decision engines.</p></div></div>', unsafe_allow_html=True)
+    _show_ai_lab(st)
+
+    st.markdown('<div id="results" class="page-section"><div class="section-head"><div class="section-kicker">THE SCOREBOARD</div><h2 class="section-title">Tournament Results</h2><p class="section-copy">Explore win rates, Elo, and head-to-head records from saved tournaments.</p></div></div>', unsafe_allow_html=True)
+    _show_results(st)
+    st.markdown('<div class="site-footer"><span class="pokeball-mark"></span><span>SHOWDOWNMIND · BUILT FOR THE LOVE OF THE GAME</span><span>Pokémon artwork: <a href="https://github.com/PokeAPI/sprites" target="_blank" rel="noreferrer">PokeAPI sprites</a></span></div>', unsafe_allow_html=True)
 
 
 if __name__ == "__main__":
