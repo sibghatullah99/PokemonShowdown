@@ -1,17 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="246" viewBox="0 0 760 246">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="290" viewBox="0 0 760 290">
 <style>text{font:14px sans-serif;fill:#222}.title{font-size:20px;font-weight:bold}.bar{fill:#3b82f6}.ci{stroke:#111;stroke-width:2}</style>
 <rect width="100%" height="100%" fill="white"/>
 <text x="20" y="34" class="title">Elo ratings</text>
 <text x="198" y="80" text-anchor="end">Expectiminimax</text>
-<rect class="bar" x="210" y="62" width="395.5" height="22"/>
-<text x="612.5" y="79">1065.76</text>
-<text x="198" y="124" text-anchor="end">Nash Mixed-Strategy</text>
-<rect class="bar" x="210" y="106" width="305.1" height="22"/>
-<text x="522.1" y="123">1017.93</text>
+<rect class="bar" x="210" y="62" width="402.7" height="22"/>
+<text x="619.7" y="79">1045.21</text>
+<text x="198" y="124" text-anchor="end">Opponent-Adaptive</text>
+<rect class="bar" x="210" y="106" width="393.7" height="22"/>
+<text x="610.7" y="123">1040.01</text>
 <text x="198" y="168" text-anchor="end">Max-Damage</text>
-<rect class="bar" x="210" y="150" width="289.9" height="22"/>
-<text x="506.9" y="167">1009.85</text>
-<text x="198" y="212" text-anchor="end">Random</text>
-<rect class="bar" x="210" y="194" width="94.5" height="22"/>
-<text x="311.5" y="211">906.46</text>
+<rect class="bar" x="210" y="150" width="388.6" height="22"/>
+<text x="605.6" y="167">1037.13</text>
+<text x="198" y="212" text-anchor="end">Nash Mixed-Strategy</text>
+<rect class="bar" x="210" y="194" width="346.9" height="22"/>
+<text x="563.9" y="211">1013.22</text>
+<text x="198" y="256" text-anchor="end">Random</text>
+<rect class="bar" x="210" y="238" width="87.3" height="22"/>
+<text x="304.3" y="255">864.43</text>
 </svg>

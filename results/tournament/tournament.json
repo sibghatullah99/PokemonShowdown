@@ -4,47 +4,58 @@
   "summaries": [
     {
       "agent": "Expectiminimax",
-      "wins": 181,
-      "losses": 69,
-      "draws": 50,
-      "games": 300,
-      "win_rate": 0.6033333333333334,
-      "ci_low": 0.5470046178899679,
-      "ci_high": 0.6570491680569592,
-      "elo": 1065.7584312391868
+      "wins": 219,
+      "losses": 121,
+      "draws": 60,
+      "games": 400,
+      "win_rate": 0.5475,
+      "ci_low": 0.49850112055362783,
+      "ci_high": 0.5955952114846139,
+      "elo": 1045.2112814070217
     },
     {
-      "agent": "Nash Mixed-Strategy",
-      "wins": 132,
-      "losses": 129,
-      "draws": 39,
-      "games": 300,
-      "win_rate": 0.44,
-      "ci_low": 0.38493919498482354,
-      "ci_high": 0.49657796156212186,
-      "elo": 1017.931074261672
+      "agent": "Opponent-Adaptive",
+      "wins": 196,
+      "losses": 156,
+      "draws": 48,
+      "games": 400,
+      "win_rate": 0.49,
+      "ci_low": 0.441339288394901,
+      "ci_high": 0.5388509574917849,
+      "elo": 1040.0085412662515
     },
     {
       "agent": "Max-Damage",
-      "wins": 128,
-      "losses": 130,
-      "draws": 42,
-      "games": 300,
-      "win_rate": 0.4266666666666667,
-      "ci_low": 0.3719735758386311,
-      "ci_high": 0.4832140599409689,
-      "elo": 1009.8509520357652
+      "wins": 178,
+      "losses": 160,
+      "draws": 62,
+      "games": 400,
+      "win_rate": 0.445,
+      "ci_low": 0.3970507860416546,
+      "ci_high": 0.49399556633511804,
+      "elo": 1037.131842949149
+    },
+    {
+      "agent": "Nash Mixed-Strategy",
+      "wins": 173,
+      "losses": 169,
+      "draws": 58,
+      "games": 400,
+      "win_rate": 0.4325,
+      "ci_low": 0.3848187370706328,
+      "ci_high": 0.48146542266449727,
+      "elo": 1013.2163576173592
     },
     {
       "agent": "Random",
-      "wins": 77,
-      "losses": 190,
-      "draws": 33,
-      "games": 300,
-      "win_rate": 0.25666666666666665,
-      "ci_low": 0.21053333722579365,
-      "ci_high": 0.30895290877015197,
-      "elo": 906.4595424633769
+      "wins": 100,
+      "losses": 260,
+      "draws": 40,
+      "games": 400,
+      "win_rate": 0.25,
+      "ci_low": 0.2100790142364741,
+      "ci_high": 0.2946771329306741,
+      "elo": 864.4319767602191
     }
   ],
   "battles": [
@@ -2451,815 +2462,815 @@
     {
       "battle": 300,
       "seed": 9122980934269407538,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
       "turns": 9
     },
     {
       "battle": 301,
       "seed": 6868640085839210296,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Max-Damage",
-      "turns": 8
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Random",
+      "turns": 9
     },
     {
       "battle": 302,
       "seed": 8474189764970765501,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": null,
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
       "turns": 9
     },
     {
       "battle": 303,
       "seed": 6699694208530108333,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Max-Damage",
-      "turns": 8
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
     },
     {
       "battle": 304,
       "seed": 3858709775508154468,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
       "turns": 10
     },
     {
       "battle": 305,
       "seed": 5694644575821041626,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
-      "turns": 8
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
     },
     {
       "battle": 306,
       "seed": 8887765236275918250,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Max-Damage",
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Random",
       "turns": 10
     },
     {
       "battle": 307,
       "seed": 3893249911916688744,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
       "turns": 9
     },
     {
       "battle": 308,
       "seed": 3605350745784880779,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Max-Damage",
-      "turns": 11
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Random",
+      "turns": 16
     },
     {
       "battle": 309,
       "seed": 6528955867762358072,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
       "turns": 9
     },
     {
       "battle": 310,
       "seed": 2124087596017978371,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
-      "turns": 8
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
     },
     {
       "battle": 311,
       "seed": 3755163686580268410,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
       "turns": 8
     },
     {
       "battle": 312,
       "seed": 7998266424111889067,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
-      "turns": 9
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
     },
     {
       "battle": 313,
       "seed": 7893304966828810278,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
-      "turns": 9
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Random",
+      "turns": 10
     },
     {
       "battle": 314,
       "seed": 2672597348895624111,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": null,
-      "turns": 9
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Random",
+      "turns": 11
     },
     {
       "battle": 315,
       "seed": 4957220362734104929,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
       "turns": 9
     },
     {
       "battle": 316,
       "seed": 7347371920288875638,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": null,
-      "turns": 9
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
     },
     {
       "battle": 317,
       "seed": 8791247139497836853,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
       "turns": 8
     },
     {
       "battle": 318,
       "seed": 8489267153594312457,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Max-Damage",
-      "turns": 9
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Random",
+      "turns": 11
     },
     {
       "battle": 319,
       "seed": 5037547908128386597,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Max-Damage",
-      "turns": 12
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
+      "turns": 13
     },
     {
       "battle": 320,
       "seed": 6533523405544158964,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
       "turns": 10
     },
     {
       "battle": 321,
       "seed": 1982339140994238133,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
-      "turns": 9
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
     },
     {
       "battle": 322,
       "seed": 2656187227282327359,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Max-Damage",
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Random",
       "turns": 8
     },
     {
       "battle": 323,
       "seed": 4106086881677345323,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
       "turns": 10
     },
     {
       "battle": 324,
       "seed": 6622283621145010672,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": null,
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
       "turns": 9
     },
     {
       "battle": 325,
       "seed": 6961842693978555640,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Max-Damage",
-      "turns": 11
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
+      "turns": 12
     },
     {
       "battle": 326,
       "seed": 889781432297280774,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
       "turns": 8
     },
     {
       "battle": 327,
       "seed": 1454116878125987473,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
       "turns": 8
     },
     {
       "battle": 328,
       "seed": 8643394154992456247,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": null,
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
       "turns": 9
     },
     {
       "battle": 329,
       "seed": 5474218828217945091,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
       "turns": 10
     },
     {
       "battle": 330,
       "seed": 1485747428295961615,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": null,
       "turns": 9
     },
     {
       "battle": 331,
       "seed": 772425011449816987,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Max-Damage",
-      "turns": 10
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Random",
+      "turns": 12
     },
     {
       "battle": 332,
       "seed": 8346011630717172760,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": null,
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
       "turns": 9
     },
     {
       "battle": 333,
       "seed": 2006954858824536759,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
       "turns": 12
     },
     {
       "battle": 334,
       "seed": 2824257239951316541,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
-      "turns": 8
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
     },
     {
       "battle": 335,
       "seed": 5873683568608069758,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
-      "turns": 11
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Random",
+      "turns": 12
     },
     {
       "battle": 336,
       "seed": 490376336819541439,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Max-Damage",
-      "turns": 10
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Random",
+      "turns": 11
     },
     {
       "battle": 337,
       "seed": 7228131068550533320,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Max-Damage",
-      "turns": 9
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": null,
+      "turns": 12
     },
     {
       "battle": 338,
       "seed": 3102283963813858654,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
       "turns": 10
     },
     {
       "battle": 339,
       "seed": 336384648626325900,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
       "turns": 11
     },
     {
       "battle": 340,
       "seed": 852046388132601022,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Max-Damage",
-      "turns": 9
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Random",
+      "turns": 11
     },
     {
       "battle": 341,
       "seed": 6178062781304237515,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
       "turns": 9
     },
     {
       "battle": 342,
       "seed": 2826647916223713994,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
       "turns": 10
     },
     {
       "battle": 343,
       "seed": 4464256049628911760,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
-      "turns": 9
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
     },
     {
       "battle": 344,
       "seed": 8645403067686779091,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Max-Damage",
-      "turns": 9
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": null,
+      "turns": 10
     },
     {
       "battle": 345,
       "seed": 4473906601568348284,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
-      "turns": 9
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
     },
     {
       "battle": 346,
       "seed": 4398288345250721088,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
-      "turns": 10
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 11
     },
     {
       "battle": 347,
       "seed": 5766775785083048890,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
       "turns": 9
     },
     {
       "battle": 348,
       "seed": 761561831536517358,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
       "turns": 9
     },
     {
       "battle": 349,
       "seed": 4597322670637062380,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Max-Damage",
-      "turns": 10
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
+      "turns": 15
     },
     {
       "battle": 350,
       "seed": 3399480129309576134,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": null,
-      "turns": 10
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 11
     },
     {
       "battle": 351,
       "seed": 3479114959810660828,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": null,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
       "turns": 9
     },
     {
       "battle": 352,
       "seed": 2097711933893329751,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
       "turns": 8
     },
     {
       "battle": 353,
       "seed": 8786382254002643511,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
       "winner": null,
       "turns": 10
     },
     {
       "battle": 354,
       "seed": 7039626437777582701,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
       "turns": 10
     },
     {
       "battle": 355,
       "seed": 9204094763411667047,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
       "turns": 8
     },
     {
       "battle": 356,
       "seed": 4031825563051637037,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
-      "turns": 9
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
     },
     {
       "battle": 357,
       "seed": 5435745189201832788,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": null,
-      "turns": 9
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
     },
     {
       "battle": 358,
       "seed": 5789994248031381884,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": null,
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
       "turns": 9
     },
     {
       "battle": 359,
       "seed": 6520366560010007287,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
       "turns": 11
     },
     {
       "battle": 360,
       "seed": 3068804966163363003,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
       "turns": 10
     },
     {
       "battle": 361,
       "seed": 8435456924174596939,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
-      "turns": 11
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
+      "turns": 13
     },
     {
       "battle": 362,
       "seed": 7672303756740703616,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": null,
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
       "turns": 9
     },
     {
       "battle": 363,
       "seed": 4506829464276712152,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Random",
       "turns": 10
     },
     {
       "battle": 364,
       "seed": 942866015192561576,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
       "turns": 8
     },
     {
       "battle": 365,
       "seed": 3117448289493391809,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": null,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
       "turns": 14
     },
     {
       "battle": 366,
       "seed": 4914012853160387745,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Max-Damage",
-      "turns": 8
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Random",
+      "turns": 10
     },
     {
       "battle": 367,
       "seed": 6903482968082477548,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Max-Damage",
-      "turns": 9
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Random",
+      "turns": 10
     },
     {
       "battle": 368,
       "seed": 4710376546117170673,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Max-Damage",
-      "turns": 8
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Random",
+      "turns": 11
     },
     {
       "battle": 369,
       "seed": 670438261312229268,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
-      "turns": 9
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
     },
     {
       "battle": 370,
       "seed": 2134091817832258758,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
-      "turns": 9
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
     },
     {
       "battle": 371,
       "seed": 8253000609129465447,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Max-Damage",
-      "turns": 8
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
     },
     {
       "battle": 372,
       "seed": 6560933526887946750,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Max-Damage",
-      "turns": 8
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Random",
+      "turns": 9
     },
     {
       "battle": 373,
       "seed": 8614204458737407880,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Max-Damage",
-      "turns": 10
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Random",
+      "turns": 11
     },
     {
       "battle": 374,
       "seed": 639421296087218261,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": null,
       "turns": 10
     },
     {
       "battle": 375,
       "seed": 3504943478061150603,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Max-Damage",
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Random",
       "turns": 10
     },
     {
       "battle": 376,
       "seed": 8881378595702108056,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
       "turns": 8
     },
     {
       "battle": 377,
       "seed": 5373811700263363097,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Max-Damage",
-      "turns": 8
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Random",
+      "turns": 13
     },
     {
       "battle": 378,
       "seed": 3105358159667111569,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": null,
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Random",
       "turns": 10
     },
     {
       "battle": 379,
       "seed": 1208422444900077921,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
       "turns": 9
     },
     {
       "battle": 380,
       "seed": 3774197092310094988,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
       "turns": 8
     },
     {
       "battle": 381,
       "seed": 5292385743000213760,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Random",
       "turns": 10
     },
     {
       "battle": 382,
       "seed": 8695477701179977347,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
       "turns": 9
     },
     {
       "battle": 383,
       "seed": 4784010645869637920,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": null,
-      "turns": 9
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
     },
     {
       "battle": 384,
       "seed": 3091605375693703448,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
       "turns": 8
     },
     {
       "battle": 385,
       "seed": 4390113949346668563,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
       "turns": 10
     },
     {
       "battle": 386,
       "seed": 4211308485706350006,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
       "turns": 9
     },
     {
       "battle": 387,
       "seed": 7249202905807918023,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
       "turns": 9
     },
     {
       "battle": 388,
       "seed": 1613369814939220401,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Max-Damage",
-      "turns": 9
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
     },
     {
       "battle": 389,
       "seed": 580033487529478163,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
       "turns": 11
     },
     {
       "battle": 390,
       "seed": 7627838248196217698,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Max-Damage",
-      "turns": 8
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": null,
+      "turns": 11
     },
     {
       "battle": 391,
       "seed": 8137467840813937683,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Max-Damage",
-      "turns": 10
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Random",
+      "turns": 13
     },
     {
       "battle": 392,
       "seed": 3164959150626061401,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
       "turns": 8
     },
     {
       "battle": 393,
       "seed": 3036133299050548272,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
       "turns": 8
     },
     {
       "battle": 394,
       "seed": 3677604743609714382,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
-      "turns": 8
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
     },
     {
       "battle": 395,
       "seed": 7375562084044220579,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Max-Damage",
-      "turns": 9
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Random",
+      "turns": 11
     },
     {
       "battle": 396,
       "seed": 8635095830245544651,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Max-Damage",
-      "turns": 10
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 11
     },
     {
       "battle": 397,
       "seed": 349418507872013782,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": null,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
       "turns": 10
     },
     {
       "battle": 398,
       "seed": 1370875509921417776,
-      "first_agent": "Max-Damage",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
-      "turns": 10
+      "first_agent": "Random",
+      "second_agent": "Opponent-Adaptive",
+      "winner": null,
+      "turns": 12
     },
     {
       "battle": 399,
       "seed": 4486398011817716456,
-      "first_agent": "Expectiminimax",
-      "second_agent": "Max-Damage",
-      "winner": "Expectiminimax",
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Random",
+      "winner": "Opponent-Adaptive",
       "turns": 9
     },
     {
       "battle": 400,
       "seed": 2748274632804344717,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
-      "winner": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
       "turns": 10
     },
     {
       "battle": 401,
       "seed": 3241209535306163811,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
       "winner": null,
       "turns": 10
@@ -3268,62 +3279,62 @@
       "battle": 402,
       "seed": 2558325591372260946,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
-      "winner": "Nash Mixed-Strategy",
-      "turns": 11
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 10
     },
     {
       "battle": 403,
       "seed": 1652637231684894187,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
       "turns": 9
     },
     {
       "battle": 404,
       "seed": 6246254826013252970,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
       "winner": "Max-Damage",
       "turns": 9
     },
     {
       "battle": 405,
       "seed": 1535161694125317857,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Max-Damage",
+      "winner": null,
       "turns": 9
     },
     {
       "battle": 406,
       "seed": 387615728647067346,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
       "winner": "Max-Damage",
       "turns": 10
     },
     {
       "battle": 407,
       "seed": 4653921531313333600,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
       "turns": 9
     },
     {
       "battle": 408,
       "seed": 2132101919436252801,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
-      "winner": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
       "turns": 10
     },
     {
       "battle": 409,
       "seed": 3313768271471294214,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
       "winner": "Max-Damage",
       "turns": 10
@@ -3332,62 +3343,62 @@
       "battle": 410,
       "seed": 193424941083790977,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
       "winner": null,
       "turns": 10
     },
     {
       "battle": 411,
       "seed": 526693475772644177,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
       "turns": 8
     },
     {
       "battle": 412,
       "seed": 3237786370839316525,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
-      "winner": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
       "turns": 8
     },
     {
       "battle": 413,
       "seed": 8451992971509068824,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
       "turns": 8
     },
     {
       "battle": 414,
       "seed": 1790912081185486410,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
-      "winner": "Max-Damage",
-      "turns": 11
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 8
     },
     {
       "battle": 415,
       "seed": 2935578737470490353,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Nash Mixed-Strategy",
-      "turns": 9
+      "winner": "Expectiminimax",
+      "turns": 8
     },
     {
       "battle": 416,
       "seed": 8819707116022521336,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
-      "winner": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
       "turns": 8
     },
     {
       "battle": 417,
       "seed": 1245485441960271137,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
       "winner": "Max-Damage",
       "turns": 8
@@ -3396,62 +3407,62 @@
       "battle": 418,
       "seed": 73362710591339524,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
       "winner": "Max-Damage",
       "turns": 8
     },
     {
       "battle": 419,
       "seed": 2723355909515591182,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": null,
-      "turns": 11
+      "winner": "Expectiminimax",
+      "turns": 9
     },
     {
       "battle": 420,
       "seed": 374277805036703179,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
       "winner": "Max-Damage",
       "turns": 9
     },
     {
       "battle": 421,
       "seed": 7030767589098482665,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
       "turns": 9
     },
     {
       "battle": 422,
       "seed": 8191808372270973009,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
       "winner": "Max-Damage",
       "turns": 12
     },
     {
       "battle": 423,
       "seed": 2241043963967882903,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Max-Damage",
-      "turns": 11
+      "winner": "Expectiminimax",
+      "turns": 10
     },
     {
       "battle": 424,
       "seed": 4195229028994694790,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
       "winner": "Max-Damage",
       "turns": 9
     },
     {
       "battle": 425,
       "seed": 5990780624673864815,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
       "winner": "Max-Damage",
       "turns": 8
@@ -3460,30 +3471,30 @@
       "battle": 426,
       "seed": 8094039503130458712,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
-      "winner": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
       "turns": 8
     },
     {
       "battle": 427,
       "seed": 8190481243544123769,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
       "turns": 8
     },
     {
       "battle": 428,
       "seed": 5486028238317836839,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
-      "winner": "Nash Mixed-Strategy",
-      "turns": 10
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 9
     },
     {
       "battle": 429,
       "seed": 8226280888946387272,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
       "winner": "Max-Damage",
       "turns": 9
@@ -3492,14 +3503,14 @@
       "battle": 430,
       "seed": 8660745925730415474,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
       "winner": "Max-Damage",
       "turns": 8
     },
     {
       "battle": 431,
       "seed": 1875309711453848653,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
       "winner": "Max-Damage",
       "turns": 8
@@ -3508,14 +3519,14 @@
       "battle": 432,
       "seed": 3773781269689121286,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
       "winner": null,
       "turns": 9
     },
     {
       "battle": 433,
       "seed": 5431947392540032604,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
       "winner": "Max-Damage",
       "turns": 8
@@ -3524,30 +3535,30 @@
       "battle": 434,
       "seed": 4147726447206945501,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
       "winner": null,
       "turns": 11
     },
     {
       "battle": 435,
       "seed": 6003143373784431055,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Nash Mixed-Strategy",
-      "turns": 12
+      "winner": "Expectiminimax",
+      "turns": 11
     },
     {
       "battle": 436,
       "seed": 4239931903332603800,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
       "winner": "Max-Damage",
       "turns": 9
     },
     {
       "battle": 437,
       "seed": 2369466856799599724,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
       "winner": "Max-Damage",
       "turns": 8
@@ -3556,30 +3567,30 @@
       "battle": 438,
       "seed": 6184059138461356525,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
       "winner": null,
       "turns": 9
     },
     {
       "battle": 439,
       "seed": 3830753187800083434,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Max-Damage",
+      "winner": null,
       "turns": 12
     },
     {
       "battle": 440,
       "seed": 6973543093341848881,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
       "winner": null,
       "turns": 10
     },
     {
       "battle": 441,
       "seed": 4863591831911282594,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
       "winner": "Max-Damage",
       "turns": 10
@@ -3588,30 +3599,30 @@
       "battle": 442,
       "seed": 8340762605154225944,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
-      "winner": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
       "turns": 9
     },
     {
       "battle": 443,
       "seed": 3239750620472197256,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
       "turns": 8
     },
     {
       "battle": 444,
       "seed": 5571371079646592204,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
       "winner": "Max-Damage",
       "turns": 13
     },
     {
       "battle": 445,
       "seed": 5539546148026784087,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
       "winner": "Max-Damage",
       "turns": 8
@@ -3620,14 +3631,14 @@
       "battle": 446,
       "seed": 2306504883346959033,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
       "winner": null,
       "turns": 8
     },
     {
       "battle": 447,
       "seed": 4165819911815135044,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
       "winner": "Max-Damage",
       "turns": 10
@@ -3636,126 +3647,126 @@
       "battle": 448,
       "seed": 6459525322370640757,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
-      "winner": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
       "turns": 9
     },
     {
       "battle": 449,
       "seed": 249024313598286716,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
       "turns": 10
     },
     {
       "battle": 450,
       "seed": 7146463928961475988,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
-      "winner": "Nash Mixed-Strategy",
-      "turns": 12
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 11
     },
     {
       "battle": 451,
       "seed": 6718417263987794780,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Nash Mixed-Strategy",
-      "turns": 12
+      "winner": "Expectiminimax",
+      "turns": 11
     },
     {
       "battle": 452,
       "seed": 4501072712569160348,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
       "winner": "Max-Damage",
       "turns": 10
     },
     {
       "battle": 453,
       "seed": 6571247488592693511,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Nash Mixed-Strategy",
-      "turns": 9
+      "winner": "Expectiminimax",
+      "turns": 8
     },
     {
       "battle": 454,
       "seed": 1973627001230429640,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
       "winner": "Max-Damage",
       "turns": 10
     },
     {
       "battle": 455,
       "seed": 3971683111484436144,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
       "turns": 9
     },
     {
       "battle": 456,
       "seed": 9048672572098548838,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
-      "winner": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
       "turns": 8
     },
     {
       "battle": 457,
       "seed": 7260592510884801396,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Nash Mixed-Strategy",
-      "turns": 11
+      "winner": "Expectiminimax",
+      "turns": 10
     },
     {
       "battle": 458,
       "seed": 2901594730882520314,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
-      "winner": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
       "turns": 9
     },
     {
       "battle": 459,
       "seed": 6898976595097403607,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
       "turns": 9
     },
     {
       "battle": 460,
       "seed": 2156865725321170780,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
-      "winner": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
       "turns": 10
     },
     {
       "battle": 461,
       "seed": 7333396624353530679,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Max-Damage",
+      "winner": null,
       "turns": 9
     },
     {
       "battle": 462,
       "seed": 8436889097997716999,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
-      "winner": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
       "turns": 8
     },
     {
       "battle": 463,
       "seed": 6401199430677769464,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
       "winner": null,
       "turns": 9
@@ -3764,14 +3775,14 @@
       "battle": 464,
       "seed": 1816358409655684843,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
       "winner": "Max-Damage",
       "turns": 8
     },
     {
       "battle": 465,
       "seed": 4335098488654581630,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
       "winner": "Max-Damage",
       "turns": 10
@@ -3780,142 +3791,142 @@
       "battle": 466,
       "seed": 5729662248859329979,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
       "winner": "Max-Damage",
       "turns": 8
     },
     {
       "battle": 467,
       "seed": 63442821209737839,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Max-Damage",
+      "winner": null,
       "turns": 9
     },
     {
       "battle": 468,
       "seed": 8502639923521848308,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
       "winner": "Max-Damage",
       "turns": 8
     },
     {
       "battle": 469,
       "seed": 7634611169438291204,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
       "turns": 8
     },
     {
       "battle": 470,
       "seed": 3517382428559726979,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
       "winner": "Max-Damage",
       "turns": 9
     },
     {
       "battle": 471,
       "seed": 6288185049482768110,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": null,
-      "turns": 13
+      "winner": "Expectiminimax",
+      "turns": 10
     },
     {
       "battle": 472,
       "seed": 3341047155076732779,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
-      "winner": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
       "turns": 8
     },
     {
       "battle": 473,
       "seed": 1597400807247362971,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Max-Damage",
+      "winner": null,
       "turns": 10
     },
     {
       "battle": 474,
       "seed": 4366270699563629752,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
-      "winner": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
       "turns": 10
     },
     {
       "battle": 475,
       "seed": 8178557947811394812,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Nash Mixed-Strategy",
-      "turns": 9
+      "winner": "Expectiminimax",
+      "turns": 8
     },
     {
       "battle": 476,
       "seed": 2415437783968391169,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
-      "winner": null,
-      "turns": 12
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 10
     },
     {
       "battle": 477,
       "seed": 379867833130455821,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
       "turns": 9
     },
     {
       "battle": 478,
       "seed": 8555064674592062357,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
-      "winner": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
       "turns": 8
     },
     {
       "battle": 479,
       "seed": 1156865581628299058,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
       "turns": 11
     },
     {
       "battle": 480,
       "seed": 9184142791018106659,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
-      "winner": "Max-Damage",
+      "second_agent": "Expectiminimax",
+      "winner": null,
       "turns": 11
     },
     {
       "battle": 481,
       "seed": 8279271833852976082,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
       "turns": 9
     },
     {
       "battle": 482,
       "seed": 6484902385616370985,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
-      "winner": "Nash Mixed-Strategy",
-      "turns": 12
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 11
     },
     {
       "battle": 483,
       "seed": 1817797314413543726,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
       "winner": "Max-Damage",
       "turns": 10
@@ -3924,46 +3935,46 @@
       "battle": 484,
       "seed": 867924001868574794,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
       "winner": "Max-Damage",
       "turns": 11
     },
     {
       "battle": 485,
       "seed": 3346327979773651176,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
       "turns": 9
     },
     {
       "battle": 486,
       "seed": 4717544923775467843,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
       "winner": "Max-Damage",
       "turns": 11
     },
     {
       "battle": 487,
       "seed": 4576147326672003008,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
       "turns": 8
     },
     {
       "battle": 488,
       "seed": 2010245400173432446,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
       "winner": "Max-Damage",
       "turns": 9
     },
     {
       "battle": 489,
       "seed": 202302087172462491,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
       "winner": "Max-Damage",
       "turns": 8
@@ -3972,134 +3983,134 @@
       "battle": 490,
       "seed": 2612896104693841835,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
-      "winner": "Nash Mixed-Strategy",
-      "turns": 10
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 9
     },
     {
       "battle": 491,
       "seed": 5672961346766666143,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Nash Mixed-Strategy",
-      "turns": 13
+      "winner": "Expectiminimax",
+      "turns": 12
     },
     {
       "battle": 492,
       "seed": 8017933376402044686,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
       "winner": "Max-Damage",
       "turns": 9
     },
     {
       "battle": 493,
       "seed": 1887737047359180677,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
       "turns": 11
     },
     {
       "battle": 494,
       "seed": 4176903651654270453,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
-      "winner": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
       "turns": 11
     },
     {
       "battle": 495,
       "seed": 1398435801416504063,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Max-Damage",
+      "winner": null,
       "turns": 10
     },
     {
       "battle": 496,
       "seed": 1526900282774862117,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
-      "winner": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
       "turns": 8
     },
     {
       "battle": 497,
       "seed": 4873852285117595933,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Max-Damage",
+      "winner": null,
       "turns": 10
     },
     {
       "battle": 498,
       "seed": 7875360736643683110,
       "first_agent": "Max-Damage",
-      "second_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
       "winner": "Max-Damage",
       "turns": 9
     },
     {
       "battle": 499,
       "seed": 4315367490047637221,
-      "first_agent": "Nash Mixed-Strategy",
+      "first_agent": "Expectiminimax",
       "second_agent": "Max-Damage",
-      "winner": "Max-Damage",
+      "winner": null,
       "turns": 9
     },
     {
       "battle": 500,
       "seed": 4668107687039830968,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": "Expectiminimax",
+      "winner": "Max-Damage",
       "turns": 8
     },
     {
       "battle": 501,
       "seed": 4643856850806020224,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
       "turns": 8
     },
     {
       "battle": 502,
       "seed": 8487179558997443688,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": "Expectiminimax",
+      "winner": "Max-Damage",
       "turns": 8
     },
     {
       "battle": 503,
       "seed": 7626047419813621278,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": null,
+      "second_agent": "Max-Damage",
+      "winner": "Nash Mixed-Strategy",
       "turns": 9
     },
     {
       "battle": 504,
       "seed": 4807238769365148878,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": "Expectiminimax",
+      "winner": "Max-Damage",
       "turns": 10
     },
     {
       "battle": 505,
       "seed": 3006467024514179245,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
-      "turns": 9
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
+      "turns": 10
     },
     {
       "battle": 506,
       "seed": 5699379715197361044,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
       "winner": null,
       "turns": 11
@@ -4108,46 +4119,46 @@
       "battle": 507,
       "seed": 4897217634495520530,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": null,
+      "second_agent": "Max-Damage",
+      "winner": "Nash Mixed-Strategy",
       "turns": 9
     },
     {
       "battle": 508,
       "seed": 2035089234283517150,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": "Expectiminimax",
-      "turns": 10
+      "winner": "Nash Mixed-Strategy",
+      "turns": 11
     },
     {
       "battle": 509,
       "seed": 35708277554536151,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
+      "second_agent": "Max-Damage",
       "winner": "Nash Mixed-Strategy",
       "turns": 8
     },
     {
       "battle": 510,
       "seed": 3654077571431618568,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": "Expectiminimax",
-      "turns": 11
+      "winner": "Max-Damage",
+      "turns": 10
     },
     {
       "battle": 511,
       "seed": 2264942905976789636,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": null,
+      "second_agent": "Max-Damage",
+      "winner": "Nash Mixed-Strategy",
       "turns": 10
     },
     {
       "battle": 512,
       "seed": 6206215689585806287,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
       "winner": "Nash Mixed-Strategy",
       "turns": 11
@@ -4156,46 +4167,46 @@
       "battle": 513,
       "seed": 8354345867683608453,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
-      "turns": 8
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
+      "turns": 9
     },
     {
       "battle": 514,
       "seed": 5984828237024855813,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": "Expectiminimax",
+      "winner": "Max-Damage",
       "turns": 8
     },
     {
       "battle": 515,
       "seed": 6961972445427539179,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
       "turns": 8
     },
     {
       "battle": 516,
       "seed": 266533959552666620,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": "Expectiminimax",
+      "winner": "Max-Damage",
       "turns": 8
     },
     {
       "battle": 517,
       "seed": 6571130327823579501,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
-      "turns": 10
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
+      "turns": 11
     },
     {
       "battle": 518,
       "seed": 184842724327061980,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
       "winner": null,
       "turns": 9
@@ -4204,30 +4215,30 @@
       "battle": 519,
       "seed": 7625063344322642792,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
+      "second_agent": "Max-Damage",
       "winner": null,
       "turns": 11
     },
     {
       "battle": 520,
       "seed": 812021396749829932,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": "Expectiminimax",
-      "turns": 9
+      "winner": null,
+      "turns": 10
     },
     {
       "battle": 521,
       "seed": 426854146187634280,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
       "turns": 9
     },
     {
       "battle": 522,
       "seed": 1008452363093067275,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
       "winner": "Nash Mixed-Strategy",
       "turns": 12
@@ -4236,14 +4247,14 @@
       "battle": 523,
       "seed": 7964482540741534568,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
+      "second_agent": "Max-Damage",
       "winner": "Nash Mixed-Strategy",
       "turns": 9
     },
     {
       "battle": 524,
       "seed": 7082289166854779262,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
       "winner": null,
       "turns": 10
@@ -4252,30 +4263,30 @@
       "battle": 525,
       "seed": 4747535884292406938,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
+      "second_agent": "Max-Damage",
       "winner": "Nash Mixed-Strategy",
       "turns": 11
     },
     {
       "battle": 526,
       "seed": 3804451261660673336,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": "Expectiminimax",
+      "winner": "Max-Damage",
       "turns": 8
     },
     {
       "battle": 527,
       "seed": 1063817336632469556,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
-      "turns": 10
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
+      "turns": 11
     },
     {
       "battle": 528,
       "seed": 4222064323883805500,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
       "winner": "Nash Mixed-Strategy",
       "turns": 8
@@ -4284,62 +4295,62 @@
       "battle": 529,
       "seed": 917301244479015889,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
       "turns": 8
     },
     {
       "battle": 530,
       "seed": 6772176385221832822,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": "Expectiminimax",
+      "winner": "Max-Damage",
       "turns": 8
     },
     {
       "battle": 531,
       "seed": 8414157491451591357,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
-      "turns": 8
+      "second_agent": "Max-Damage",
+      "winner": null,
+      "turns": 9
     },
     {
       "battle": 532,
       "seed": 1002775626753412204,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": "Expectiminimax",
+      "winner": "Max-Damage",
       "turns": 8
     },
     {
       "battle": 533,
       "seed": 2341613005629922113,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
       "turns": 9
     },
     {
       "battle": 534,
       "seed": 4231348683135399367,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": "Expectiminimax",
+      "winner": "Max-Damage",
       "turns": 8
     },
     {
       "battle": 535,
       "seed": 1232488732989838331,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
+      "second_agent": "Max-Damage",
       "winner": "Nash Mixed-Strategy",
       "turns": 11
     },
     {
       "battle": 536,
       "seed": 1935001586722389070,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
       "winner": "Nash Mixed-Strategy",
       "turns": 8
@@ -4348,46 +4359,46 @@
       "battle": 537,
       "seed": 678722997575320685,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
+      "second_agent": "Max-Damage",
       "winner": "Nash Mixed-Strategy",
       "turns": 8
     },
     {
       "battle": 538,
       "seed": 8131478075332210054,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": "Expectiminimax",
+      "winner": "Max-Damage",
       "turns": 9
     },
     {
       "battle": 539,
       "seed": 7543865471154372895,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
+      "second_agent": "Max-Damage",
       "winner": "Nash Mixed-Strategy",
       "turns": 9
     },
     {
       "battle": 540,
       "seed": 6843865600831859559,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": null,
+      "winner": "Nash Mixed-Strategy",
       "turns": 8
     },
     {
       "battle": 541,
       "seed": 3508008025161049791,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
+      "second_agent": "Max-Damage",
       "winner": "Nash Mixed-Strategy",
       "turns": 11
     },
     {
       "battle": 542,
       "seed": 941959578382784148,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
       "winner": "Nash Mixed-Strategy",
       "turns": 9
@@ -4396,62 +4407,62 @@
       "battle": 543,
       "seed": 5748574635237488751,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
+      "second_agent": "Max-Damage",
       "winner": "Nash Mixed-Strategy",
       "turns": 9
     },
     {
       "battle": 544,
       "seed": 4934200013884104115,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": "Expectiminimax",
-      "turns": 9
+      "winner": null,
+      "turns": 12
     },
     {
       "battle": 545,
       "seed": 1263803580280717493,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
-      "turns": 9
+      "second_agent": "Max-Damage",
+      "winner": null,
+      "turns": 10
     },
     {
       "battle": 546,
       "seed": 7610881887216240191,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": "Expectiminimax",
+      "winner": "Max-Damage",
       "turns": 12
     },
     {
       "battle": 547,
       "seed": 8817351541892753095,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
+      "second_agent": "Max-Damage",
       "winner": null,
       "turns": 10
     },
     {
       "battle": 548,
       "seed": 2710374806050469184,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": "Expectiminimax",
+      "winner": "Max-Damage",
       "turns": 10
     },
     {
       "battle": 549,
       "seed": 15436425068544855,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
+      "second_agent": "Max-Damage",
       "winner": null,
       "turns": 12
     },
     {
       "battle": 550,
       "seed": 1743733180519316026,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
       "winner": "Nash Mixed-Strategy",
       "turns": 9
@@ -4460,14 +4471,14 @@
       "battle": 551,
       "seed": 2375570251905997136,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
-      "turns": 11
+      "second_agent": "Max-Damage",
+      "winner": null,
+      "turns": 13
     },
     {
       "battle": 552,
       "seed": 3536114978291725927,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
       "winner": "Nash Mixed-Strategy",
       "turns": 10
@@ -4476,30 +4487,30 @@
       "battle": 553,
       "seed": 8522328013189717669,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
       "turns": 14
     },
     {
       "battle": 554,
       "seed": 3791848831819656938,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": "Expectiminimax",
-      "turns": 9
+      "winner": null,
+      "turns": 10
     },
     {
       "battle": 555,
       "seed": 2937248184298463054,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
       "turns": 8
     },
     {
       "battle": 556,
       "seed": 5443751697796158322,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
       "winner": "Nash Mixed-Strategy",
       "turns": 9
@@ -4508,30 +4519,30 @@
       "battle": 557,
       "seed": 3566176406476023472,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
       "turns": 9
     },
     {
       "battle": 558,
       "seed": 7122873542074451380,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": "Expectiminimax",
-      "turns": 8
+      "winner": "Max-Damage",
+      "turns": 9
     },
     {
       "battle": 559,
       "seed": 6629931991992773759,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
+      "second_agent": "Max-Damage",
       "winner": "Nash Mixed-Strategy",
       "turns": 9
     },
     {
       "battle": 560,
       "seed": 185139401403102004,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
       "winner": null,
       "turns": 10
@@ -4540,14 +4551,14 @@
       "battle": 561,
       "seed": 1710260854932815229,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
       "turns": 8
     },
     {
       "battle": 562,
       "seed": 3586487552129280150,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
       "winner": "Nash Mixed-Strategy",
       "turns": 11
@@ -4556,14 +4567,14 @@
       "battle": 563,
       "seed": 4724738161938675093,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
+      "second_agent": "Max-Damage",
       "winner": "Nash Mixed-Strategy",
       "turns": 8
     },
     {
       "battle": 564,
       "seed": 5601079980827339667,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
       "winner": null,
       "turns": 12
@@ -4572,14 +4583,14 @@
       "battle": 565,
       "seed": 1349523278433349638,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
+      "second_agent": "Max-Damage",
       "winner": null,
       "turns": 9
     },
     {
       "battle": 566,
       "seed": 4153443092857370716,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
       "winner": null,
       "turns": 13
@@ -4588,78 +4599,78 @@
       "battle": 567,
       "seed": 3150791135673134463,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
+      "second_agent": "Max-Damage",
       "winner": "Nash Mixed-Strategy",
       "turns": 11
     },
     {
       "battle": 568,
       "seed": 3582071505113101217,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": "Expectiminimax",
+      "winner": "Max-Damage",
       "turns": 8
     },
     {
       "battle": 569,
       "seed": 4649301550536273428,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
       "turns": 11
     },
     {
       "battle": 570,
       "seed": 2207886400242657248,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": "Expectiminimax",
-      "turns": 10
+      "winner": "Max-Damage",
+      "turns": 11
     },
     {
       "battle": 571,
       "seed": 4637110242221338031,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
-      "turns": 9
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
+      "turns": 10
     },
     {
       "battle": 572,
       "seed": 6698916023225852810,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": "Expectiminimax",
+      "winner": "Max-Damage",
       "turns": 9
     },
     {
       "battle": 573,
       "seed": 3461804806025862857,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
-      "turns": 8
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
+      "turns": 9
     },
     {
       "battle": 574,
       "seed": 3283189784487619745,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": null,
+      "winner": "Nash Mixed-Strategy",
       "turns": 10
     },
     {
       "battle": 575,
       "seed": 6634008280431890213,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
       "turns": 9
     },
     {
       "battle": 576,
       "seed": 1191379614472377620,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
       "winner": null,
       "turns": 10
@@ -4668,78 +4679,78 @@
       "battle": 577,
       "seed": 2495819040294031298,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
-      "turns": 8
+      "second_agent": "Max-Damage",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
     },
     {
       "battle": 578,
       "seed": 907878865157417888,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": "Expectiminimax",
-      "turns": 10
+      "winner": "Max-Damage",
+      "turns": 11
     },
     {
       "battle": 579,
       "seed": 4175083136310156962,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
-      "turns": 9
+      "second_agent": "Max-Damage",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 10
     },
     {
       "battle": 580,
       "seed": 5092268006961242472,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": "Expectiminimax",
+      "winner": "Max-Damage",
       "turns": 10
     },
     {
       "battle": 581,
       "seed": 627798736574983621,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
+      "second_agent": "Max-Damage",
       "winner": "Nash Mixed-Strategy",
       "turns": 9
     },
     {
       "battle": 582,
       "seed": 5633665398731346238,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": "Expectiminimax",
+      "winner": "Max-Damage",
       "turns": 9
     },
     {
       "battle": 583,
       "seed": 4948257416083901437,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
+      "second_agent": "Max-Damage",
       "winner": null,
       "turns": 10
     },
     {
       "battle": 584,
       "seed": 7242173749092148698,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": "Expectiminimax",
-      "turns": 8
+      "winner": "Max-Damage",
+      "turns": 9
     },
     {
       "battle": 585,
       "seed": 1906485515599069925,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": null,
+      "second_agent": "Max-Damage",
+      "winner": "Nash Mixed-Strategy",
       "turns": 11
     },
     {
       "battle": 586,
       "seed": 5661916999068169407,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
       "winner": "Nash Mixed-Strategy",
       "turns": 8
@@ -4748,46 +4759,46 @@
       "battle": 587,
       "seed": 4767185047916688814,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
       "turns": 10
     },
     {
       "battle": 588,
       "seed": 7643895644028251458,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": null,
+      "winner": "Nash Mixed-Strategy",
       "turns": 11
     },
     {
       "battle": 589,
       "seed": 8831792923824895383,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
       "turns": 11
     },
     {
       "battle": 590,
       "seed": 5237922045730427138,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": null,
+      "winner": "Nash Mixed-Strategy",
       "turns": 10
     },
     {
       "battle": 591,
       "seed": 2415555484761443222,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
-      "turns": 9
+      "second_agent": "Max-Damage",
+      "winner": null,
+      "turns": 10
     },
     {
       "battle": 592,
       "seed": 873560492902722393,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
       "winner": null,
       "turns": 10
@@ -4796,30 +4807,30 @@
       "battle": 593,
       "seed": 1253275373665002032,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
+      "second_agent": "Max-Damage",
       "winner": "Nash Mixed-Strategy",
       "turns": 9
     },
     {
       "battle": 594,
       "seed": 1661621869714661481,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
-      "winner": null,
+      "winner": "Nash Mixed-Strategy",
       "turns": 11
     },
     {
       "battle": 595,
       "seed": 3716646530267593931,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
-      "winner": "Expectiminimax",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
       "turns": 8
     },
     {
       "battle": 596,
       "seed": 3736742333399914307,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
       "winner": "Nash Mixed-Strategy",
       "turns": 9
@@ -4828,14 +4839,14 @@
       "battle": 597,
       "seed": 554360907936208803,
       "first_agent": "Nash Mixed-Strategy",
-      "second_agent": "Expectiminimax",
+      "second_agent": "Max-Damage",
       "winner": "Nash Mixed-Strategy",
       "turns": 10
     },
     {
       "battle": 598,
       "seed": 5813799411201239430,
-      "first_agent": "Expectiminimax",
+      "first_agent": "Max-Damage",
       "second_agent": "Nash Mixed-Strategy",
       "winner": "Nash Mixed-Strategy",
       "turns": 9
@@ -4844,9 +4855,3209 @@
       "battle": 599,
       "seed": 511488948933642511,
       "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
+      "turns": 11
+    },
+    {
+      "battle": 600,
+      "seed": 1729934522352553484,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Max-Damage",
+      "turns": 8
+    },
+    {
+      "battle": 601,
+      "seed": 9203313810524730834,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
+    },
+    {
+      "battle": 602,
+      "seed": 7598643812832407136,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": null,
+      "turns": 10
+    },
+    {
+      "battle": 603,
+      "seed": 6167678197968789735,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Opponent-Adaptive",
+      "turns": 8
+    },
+    {
+      "battle": 604,
+      "seed": 4037624059542166377,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 605,
+      "seed": 6602137123874177551,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": null,
+      "turns": 11
+    },
+    {
+      "battle": 606,
+      "seed": 9013000405586029723,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Max-Damage",
+      "turns": 9
+    },
+    {
+      "battle": 607,
+      "seed": 7912752873839085738,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Opponent-Adaptive",
+      "turns": 8
+    },
+    {
+      "battle": 608,
+      "seed": 6313462311414738418,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Max-Damage",
+      "turns": 8
+    },
+    {
+      "battle": 609,
+      "seed": 6697627268479597022,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
+      "turns": 10
+    },
+    {
+      "battle": 610,
+      "seed": 4685622660389706818,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Max-Damage",
+      "turns": 9
+    },
+    {
+      "battle": 611,
+      "seed": 6353123477697372285,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": null,
+      "turns": 9
+    },
+    {
+      "battle": 612,
+      "seed": 7425367433024633234,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Max-Damage",
+      "turns": 9
+    },
+    {
+      "battle": 613,
+      "seed": 1492215454592946579,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
+    },
+    {
+      "battle": 614,
+      "seed": 383553618139537776,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Max-Damage",
+      "turns": 13
+    },
+    {
+      "battle": 615,
+      "seed": 8591011393702088628,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
+      "turns": 9
+    },
+    {
+      "battle": 616,
+      "seed": 728958744153598211,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 617,
+      "seed": 2687888315091255362,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
+      "turns": 9
+    },
+    {
+      "battle": 618,
+      "seed": 7442105284255536977,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Max-Damage",
+      "turns": 9
+    },
+    {
+      "battle": 619,
+      "seed": 6565791374672883842,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Opponent-Adaptive",
+      "turns": 8
+    },
+    {
+      "battle": 620,
+      "seed": 2244528077388044346,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 11
+    },
+    {
+      "battle": 621,
+      "seed": 2173725684564987785,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Opponent-Adaptive",
+      "turns": 8
+    },
+    {
+      "battle": 622,
+      "seed": 7796946667989770592,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Max-Damage",
+      "turns": 10
+    },
+    {
+      "battle": 623,
+      "seed": 5133052924014201128,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
+      "turns": 9
+    },
+    {
+      "battle": 624,
+      "seed": 3936161544734774942,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Max-Damage",
+      "turns": 10
+    },
+    {
+      "battle": 625,
+      "seed": 165201586360553984,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
+      "turns": 8
+    },
+    {
+      "battle": 626,
+      "seed": 708316317530900049,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": null,
+      "turns": 10
+    },
+    {
+      "battle": 627,
+      "seed": 8755270210728731007,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 628,
+      "seed": 3185203101760154706,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 12
+    },
+    {
+      "battle": 629,
+      "seed": 2439896298561000115,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
+      "turns": 10
+    },
+    {
+      "battle": 630,
+      "seed": 3669467147480176502,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
+    },
+    {
+      "battle": 631,
+      "seed": 3308642892585805945,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
+    },
+    {
+      "battle": 632,
+      "seed": 5278517853766077411,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 633,
+      "seed": 3706506565843000345,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Opponent-Adaptive",
+      "turns": 13
+    },
+    {
+      "battle": 634,
+      "seed": 7314901030043672568,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Max-Damage",
+      "turns": 9
+    },
+    {
+      "battle": 635,
+      "seed": 9033275452711683345,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": null,
+      "turns": 8
+    },
+    {
+      "battle": 636,
+      "seed": 4404660523289097872,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 637,
+      "seed": 3442705443273230313,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
+    },
+    {
+      "battle": 638,
+      "seed": 8485111964111457509,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Max-Damage",
+      "turns": 8
+    },
+    {
+      "battle": 639,
+      "seed": 4069576230628878308,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 640,
+      "seed": 8605583775239255365,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
+    },
+    {
+      "battle": 641,
+      "seed": 8387108600467194689,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Opponent-Adaptive",
+      "turns": 11
+    },
+    {
+      "battle": 642,
+      "seed": 5089118139482365058,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 8
+    },
+    {
+      "battle": 643,
+      "seed": 8566423145498630885,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
+      "turns": 8
+    },
+    {
+      "battle": 644,
+      "seed": 1241590193081272550,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Max-Damage",
+      "turns": 10
+    },
+    {
+      "battle": 645,
+      "seed": 7149710302891034321,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
+    },
+    {
+      "battle": 646,
+      "seed": 7959601242464251561,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
+    },
+    {
+      "battle": 647,
+      "seed": 5800127240778242031,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
+      "turns": 9
+    },
+    {
+      "battle": 648,
+      "seed": 1688037812596542592,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Max-Damage",
+      "turns": 10
+    },
+    {
+      "battle": 649,
+      "seed": 5167800796335890435,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Opponent-Adaptive",
+      "turns": 8
+    },
+    {
+      "battle": 650,
+      "seed": 2388968218000231573,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
+    },
+    {
+      "battle": 651,
+      "seed": 4893170904597707483,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
+      "turns": 10
+    },
+    {
+      "battle": 652,
+      "seed": 249491000662917631,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Max-Damage",
+      "turns": 10
+    },
+    {
+      "battle": 653,
+      "seed": 5226050684670313824,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
+      "turns": 8
+    },
+    {
+      "battle": 654,
+      "seed": 3139902838550732747,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Max-Damage",
+      "turns": 10
+    },
+    {
+      "battle": 655,
+      "seed": 5136345309678873314,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
+    },
+    {
+      "battle": 656,
+      "seed": 1371822646406064995,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": null,
+      "turns": 10
+    },
+    {
+      "battle": 657,
+      "seed": 4904854714169738889,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Opponent-Adaptive",
+      "turns": 8
+    },
+    {
+      "battle": 658,
+      "seed": 4914090915390417448,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Max-Damage",
+      "turns": 9
+    },
+    {
+      "battle": 659,
+      "seed": 145747689673061183,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 660,
+      "seed": 7209470518299908599,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
+    },
+    {
+      "battle": 661,
+      "seed": 1712615881249601210,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Opponent-Adaptive",
+      "turns": 13
+    },
+    {
+      "battle": 662,
+      "seed": 6829954788864407193,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Max-Damage",
+      "turns": 10
+    },
+    {
+      "battle": 663,
+      "seed": 8317782095810353,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 664,
+      "seed": 1009448581944017926,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 665,
+      "seed": 293501434396634017,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": null,
+      "turns": 12
+    },
+    {
+      "battle": 666,
+      "seed": 344034040683013319,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Max-Damage",
+      "turns": 9
+    },
+    {
+      "battle": 667,
+      "seed": 9030469147122904094,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
+    },
+    {
+      "battle": 668,
+      "seed": 1996467851692384238,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Max-Damage",
+      "turns": 8
+    },
+    {
+      "battle": 669,
+      "seed": 3666312396232068322,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
+      "turns": 10
+    },
+    {
+      "battle": 670,
+      "seed": 2874999141390905083,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 671,
+      "seed": 3704459803731750003,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
+      "turns": 8
+    },
+    {
+      "battle": 672,
+      "seed": 4037130230022027108,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Max-Damage",
+      "turns": 10
+    },
+    {
+      "battle": 673,
+      "seed": 6887415397187727287,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 674,
+      "seed": 606520345590386355,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": null,
+      "turns": 9
+    },
+    {
+      "battle": 675,
+      "seed": 667611250650087668,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
+      "turns": 10
+    },
+    {
+      "battle": 676,
+      "seed": 8280393290255842481,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 677,
+      "seed": 7374929467030547799,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
+    },
+    {
+      "battle": 678,
+      "seed": 1431748195263862198,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Max-Damage",
+      "turns": 11
+    },
+    {
+      "battle": 679,
+      "seed": 1939187766750001305,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
+      "turns": 8
+    },
+    {
+      "battle": 680,
+      "seed": 7391754630306051324,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Max-Damage",
+      "turns": 10
+    },
+    {
+      "battle": 681,
+      "seed": 6557349935895864031,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
+      "turns": 8
+    },
+    {
+      "battle": 682,
+      "seed": 1479153249241548981,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 8
+    },
+    {
+      "battle": 683,
+      "seed": 3426752438957822789,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
+      "turns": 10
+    },
+    {
+      "battle": 684,
+      "seed": 4525492956996042459,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 685,
+      "seed": 4432409812197669654,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
+      "turns": 8
+    },
+    {
+      "battle": 686,
+      "seed": 718183420031922180,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Max-Damage",
+      "turns": 9
+    },
+    {
+      "battle": 687,
+      "seed": 103484283371352791,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": null,
+      "turns": 10
+    },
+    {
+      "battle": 688,
+      "seed": 3803141411000226087,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Max-Damage",
+      "turns": 10
+    },
+    {
+      "battle": 689,
+      "seed": 5706496387916024922,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
+    },
+    {
+      "battle": 690,
+      "seed": 7195117360312374404,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 691,
+      "seed": 9085850617566289105,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 692,
+      "seed": 6220382628206125385,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Max-Damage",
+      "turns": 9
+    },
+    {
+      "battle": 693,
+      "seed": 6483604590092219017,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
+      "turns": 10
+    },
+    {
+      "battle": 694,
+      "seed": 4515988295572889486,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": null,
+      "turns": 8
+    },
+    {
+      "battle": 695,
+      "seed": 828014370826073191,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
+      "turns": 12
+    },
+    {
+      "battle": 696,
+      "seed": 2551168946993611501,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 8
+    },
+    {
+      "battle": 697,
+      "seed": 8123875859874337417,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Max-Damage",
+      "turns": 9
+    },
+    {
+      "battle": 698,
+      "seed": 1726022259775475905,
+      "first_agent": "Max-Damage",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Max-Damage",
+      "turns": 9
+    },
+    {
+      "battle": 699,
+      "seed": 2762510177734758887,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Max-Damage",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 700,
+      "seed": 8753365044504452473,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 11
+    },
+    {
+      "battle": 701,
+      "seed": 3196426733366876513,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 702,
+      "seed": 3127698481569251160,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": null,
+      "turns": 9
+    },
+    {
+      "battle": 703,
+      "seed": 3627443114600686677,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 12
+    },
+    {
+      "battle": 704,
+      "seed": 1132867475483173914,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 10
+    },
+    {
+      "battle": 705,
+      "seed": 2377876623760897003,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 8
+    },
+    {
+      "battle": 706,
+      "seed": 8977600805404891182,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": null,
+      "turns": 9
+    },
+    {
+      "battle": 707,
+      "seed": 2269030210666265122,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
+    },
+    {
+      "battle": 708,
+      "seed": 2212622796508976777,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
+      "turns": 10
+    },
+    {
+      "battle": 709,
+      "seed": 1959037510874810349,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
+    },
+    {
+      "battle": 710,
+      "seed": 5386414989168682715,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
+      "turns": 10
+    },
+    {
+      "battle": 711,
+      "seed": 9019621713141403787,
+      "first_agent": "Nash Mixed-Strategy",
       "second_agent": "Expectiminimax",
       "winner": "Expectiminimax",
       "turns": 10
+    },
+    {
+      "battle": 712,
+      "seed": 427082803039023416,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": null,
+      "turns": 9
+    },
+    {
+      "battle": 713,
+      "seed": 7426853993651515273,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 714,
+      "seed": 5792794260990284118,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
+      "turns": 10
+    },
+    {
+      "battle": 715,
+      "seed": 5793627568669290219,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 11
+    },
+    {
+      "battle": 716,
+      "seed": 7804314906923678751,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 717,
+      "seed": 4239285042024502096,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 11
+    },
+    {
+      "battle": 718,
+      "seed": 6083295311082005724,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 719,
+      "seed": 7280318936953749666,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 720,
+      "seed": 7653634708614632613,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 721,
+      "seed": 2703765804358913299,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 10
+    },
+    {
+      "battle": 722,
+      "seed": 5839606254041016076,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": null,
+      "turns": 9
+    },
+    {
+      "battle": 723,
+      "seed": 8556282018201016870,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 10
+    },
+    {
+      "battle": 724,
+      "seed": 4700252621484177653,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
+    },
+    {
+      "battle": 725,
+      "seed": 2548149705642242043,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 10
+    },
+    {
+      "battle": 726,
+      "seed": 2188886004300491325,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
+    },
+    {
+      "battle": 727,
+      "seed": 6937078499693427079,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 728,
+      "seed": 4135488783413734855,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 729,
+      "seed": 7296923389227028015,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 11
+    },
+    {
+      "battle": 730,
+      "seed": 2793824569651004993,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 731,
+      "seed": 3206574891795573761,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 732,
+      "seed": 5720782178058481699,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 733,
+      "seed": 498263344266757210,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 734,
+      "seed": 5424898440880441791,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": null,
+      "turns": 10
+    },
+    {
+      "battle": 735,
+      "seed": 7442866943718275624,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": null,
+      "turns": 11
+    },
+    {
+      "battle": 736,
+      "seed": 465692935759826277,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 737,
+      "seed": 6729780642743061023,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 738,
+      "seed": 7048565314640888056,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 10
+    },
+    {
+      "battle": 739,
+      "seed": 8296073443091822888,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 740,
+      "seed": 5508809535903486167,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 741,
+      "seed": 5770341674266174564,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 742,
+      "seed": 8532743920400447308,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 10
+    },
+    {
+      "battle": 743,
+      "seed": 4304122770862735096,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 744,
+      "seed": 2641682847123751071,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 745,
+      "seed": 7085400415035142371,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 8
+    },
+    {
+      "battle": 746,
+      "seed": 6723387171143475730,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 747,
+      "seed": 3589592155181345935,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": null,
+      "turns": 9
+    },
+    {
+      "battle": 748,
+      "seed": 2586484903161388921,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 749,
+      "seed": 8628957053875114776,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 750,
+      "seed": 2463283670529107604,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
+    },
+    {
+      "battle": 751,
+      "seed": 3225462681044799054,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 752,
+      "seed": 3512050090405797000,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
+    },
+    {
+      "battle": 753,
+      "seed": 7407131648483963807,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": null,
+      "turns": 8
+    },
+    {
+      "battle": 754,
+      "seed": 8412268390979573093,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": null,
+      "turns": 9
+    },
+    {
+      "battle": 755,
+      "seed": 366793359764181369,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 10
+    },
+    {
+      "battle": 756,
+      "seed": 2363202311051595560,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 10
+    },
+    {
+      "battle": 757,
+      "seed": 7242246695356545860,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 11
+    },
+    {
+      "battle": 758,
+      "seed": 3774194339473432001,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
+    },
+    {
+      "battle": 759,
+      "seed": 4085183759892686993,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": null,
+      "turns": 12
+    },
+    {
+      "battle": 760,
+      "seed": 9052151126033435075,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
+      "turns": 11
+    },
+    {
+      "battle": 761,
+      "seed": 627290166915017580,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 762,
+      "seed": 3714608088063643450,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 763,
+      "seed": 6676168752327079809,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 764,
+      "seed": 963921112775949907,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 10
+    },
+    {
+      "battle": 765,
+      "seed": 8040247600894733962,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 766,
+      "seed": 1339253225353345761,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
+    },
+    {
+      "battle": 767,
+      "seed": 3118413520358206508,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 10
+    },
+    {
+      "battle": 768,
+      "seed": 4981969772775228275,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 10
+    },
+    {
+      "battle": 769,
+      "seed": 4343369993555498429,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 10
+    },
+    {
+      "battle": 770,
+      "seed": 6749856346083955551,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 771,
+      "seed": 7705938616653770211,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 10
+    },
+    {
+      "battle": 772,
+      "seed": 652153780036326259,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
+    },
+    {
+      "battle": 773,
+      "seed": 293916777754992301,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
+    },
+    {
+      "battle": 774,
+      "seed": 1943376802432239642,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 775,
+      "seed": 4680106141632743783,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 10
+    },
+    {
+      "battle": 776,
+      "seed": 1998040390719809059,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 777,
+      "seed": 1406422132619778687,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 778,
+      "seed": 3586960478807700481,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": null,
+      "turns": 10
+    },
+    {
+      "battle": 779,
+      "seed": 461854647847858425,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 10
+    },
+    {
+      "battle": 780,
+      "seed": 3264255113577482428,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
+      "turns": 11
+    },
+    {
+      "battle": 781,
+      "seed": 32324917513862302,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 782,
+      "seed": 2006218463454939795,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
+      "turns": 11
+    },
+    {
+      "battle": 783,
+      "seed": 34283765371628632,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 784,
+      "seed": 2173498710377103899,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": null,
+      "turns": 9
+    },
+    {
+      "battle": 785,
+      "seed": 5025426248546539950,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 786,
+      "seed": 4623251479096416093,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": null,
+      "turns": 9
+    },
+    {
+      "battle": 787,
+      "seed": 2154711780838179096,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
+    },
+    {
+      "battle": 788,
+      "seed": 3896947990809346638,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": null,
+      "turns": 9
+    },
+    {
+      "battle": 789,
+      "seed": 2139708448469988903,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 790,
+      "seed": 324686477608952487,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 791,
+      "seed": 7428461599239999264,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 792,
+      "seed": 6916567046136477610,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
+    },
+    {
+      "battle": 793,
+      "seed": 2436431377318676816,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": null,
+      "turns": 11
+    },
+    {
+      "battle": 794,
+      "seed": 2099885105583143603,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": null,
+      "turns": 10
+    },
+    {
+      "battle": 795,
+      "seed": 3408529086534424948,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
+    },
+    {
+      "battle": 796,
+      "seed": 3777084865533763560,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 797,
+      "seed": 8956376406209283187,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 798,
+      "seed": 850288524263023112,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 799,
+      "seed": 6633175924677151682,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 10
+    },
+    {
+      "battle": 800,
+      "seed": 5279317622807039715,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 801,
+      "seed": 7147338072547726474,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 802,
+      "seed": 5291924473467160671,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 803,
+      "seed": 2810186539070996938,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 804,
+      "seed": 2588762960050953299,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
+    },
+    {
+      "battle": 805,
+      "seed": 8250324100860205883,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 10
+    },
+    {
+      "battle": 806,
+      "seed": 4961271404410591044,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 807,
+      "seed": 2889107267621017475,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
+    },
+    {
+      "battle": 808,
+      "seed": 5726340173986234313,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 8
+    },
+    {
+      "battle": 809,
+      "seed": 8201181144657843331,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 810,
+      "seed": 7398830812686651131,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": null,
+      "turns": 9
+    },
+    {
+      "battle": 811,
+      "seed": 5089689151060370983,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 812,
+      "seed": 1627028210385377324,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": null,
+      "turns": 10
+    },
+    {
+      "battle": 813,
+      "seed": 7217591610173898305,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 814,
+      "seed": 948794459601764928,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 815,
+      "seed": 6668731221522450710,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 816,
+      "seed": 390439324969932986,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
+    },
+    {
+      "battle": 817,
+      "seed": 6723906788323925428,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 818,
+      "seed": 8363228887702841977,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 819,
+      "seed": 886936904749008888,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Opponent-Adaptive",
+      "turns": 8
+    },
+    {
+      "battle": 820,
+      "seed": 7879353669034429752,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": null,
+      "turns": 10
+    },
+    {
+      "battle": 821,
+      "seed": 4210961898458595235,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 822,
+      "seed": 7170231963317182536,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 823,
+      "seed": 8570888046209226231,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Opponent-Adaptive",
+      "turns": 8
+    },
+    {
+      "battle": 824,
+      "seed": 187348475375590667,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
+    },
+    {
+      "battle": 825,
+      "seed": 5189605811499447753,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": null,
+      "turns": 10
+    },
+    {
+      "battle": 826,
+      "seed": 5281871299049605458,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 827,
+      "seed": 5629095264394183401,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 828,
+      "seed": 8477611251113569215,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 829,
+      "seed": 491002693565089214,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 830,
+      "seed": 7694640689035446344,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 831,
+      "seed": 4503979648393524645,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 832,
+      "seed": 2351473780797091359,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 8
+    },
+    {
+      "battle": 833,
+      "seed": 7763849210131191975,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": null,
+      "turns": 8
+    },
+    {
+      "battle": 834,
+      "seed": 8806660106357734394,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 835,
+      "seed": 7170212482085722684,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": null,
+      "turns": 10
+    },
+    {
+      "battle": 836,
+      "seed": 7043400117818257008,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 11
+    },
+    {
+      "battle": 837,
+      "seed": 1471782669910715887,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": null,
+      "turns": 8
+    },
+    {
+      "battle": 838,
+      "seed": 9215312213145885108,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
+    },
+    {
+      "battle": 839,
+      "seed": 820502113368476197,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 840,
+      "seed": 4591389067664901035,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 841,
+      "seed": 7945954177419112035,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 10
+    },
+    {
+      "battle": 842,
+      "seed": 625173254243479954,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Expectiminimax",
+      "turns": 10
+    },
+    {
+      "battle": 843,
+      "seed": 7559857705234943634,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 10
+    },
+    {
+      "battle": 844,
+      "seed": 6128615006085500594,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": null,
+      "turns": 11
+    },
+    {
+      "battle": 845,
+      "seed": 1631385283040586316,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 846,
+      "seed": 123655845556128604,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 11
+    },
+    {
+      "battle": 847,
+      "seed": 7519022633903561373,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 848,
+      "seed": 413150520736814830,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": null,
+      "turns": 13
+    },
+    {
+      "battle": 849,
+      "seed": 3247844330807362235,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 850,
+      "seed": 2356932851279009475,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": null,
+      "turns": 9
+    },
+    {
+      "battle": 851,
+      "seed": 311534677544727492,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": null,
+      "turns": 12
+    },
+    {
+      "battle": 852,
+      "seed": 1613685376830422170,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 853,
+      "seed": 7827706616285141560,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
+    },
+    {
+      "battle": 854,
+      "seed": 5764369806305932992,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": null,
+      "turns": 9
+    },
+    {
+      "battle": 855,
+      "seed": 944244922804341071,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 10
+    },
+    {
+      "battle": 856,
+      "seed": 6997670573483721176,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 857,
+      "seed": 2827303504729638215,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 858,
+      "seed": 4008463527910355699,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Expectiminimax",
+      "turns": 10
+    },
+    {
+      "battle": 859,
+      "seed": 5039514451471267955,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 860,
+      "seed": 7100564508429364904,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": null,
+      "turns": 9
+    },
+    {
+      "battle": 861,
+      "seed": 3874394135217196649,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 862,
+      "seed": 2084777087715764981,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Expectiminimax",
+      "turns": 10
+    },
+    {
+      "battle": 863,
+      "seed": 8258238461505451277,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 864,
+      "seed": 2919829937019816165,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 865,
+      "seed": 5285454735563664306,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 10
+    },
+    {
+      "battle": 866,
+      "seed": 3981616527817448597,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 867,
+      "seed": 5524063667503935918,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": null,
+      "turns": 9
+    },
+    {
+      "battle": 868,
+      "seed": 8102093164328088305,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 869,
+      "seed": 1164156727476213239,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 870,
+      "seed": 3992922845637487708,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 871,
+      "seed": 1342796421733430366,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 872,
+      "seed": 2898592543486342224,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 873,
+      "seed": 8586961491798234659,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 874,
+      "seed": 1653765242378011043,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 875,
+      "seed": 2190113533885965050,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 876,
+      "seed": 5038099522282951788,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Expectiminimax",
+      "turns": 10
+    },
+    {
+      "battle": 877,
+      "seed": 1674998343725776919,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 10
+    },
+    {
+      "battle": 878,
+      "seed": 6899397241747875375,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 879,
+      "seed": 1033455787455275955,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Opponent-Adaptive",
+      "turns": 11
+    },
+    {
+      "battle": 880,
+      "seed": 5425321648677799235,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 881,
+      "seed": 6202758556635943503,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 882,
+      "seed": 9147146440428552576,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 883,
+      "seed": 8661639664525662512,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 11
+    },
+    {
+      "battle": 884,
+      "seed": 8993263701192009545,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
+    },
+    {
+      "battle": 885,
+      "seed": 7456134662747478446,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 9
+    },
+    {
+      "battle": 886,
+      "seed": 5473606026325909183,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 8
+    },
+    {
+      "battle": 887,
+      "seed": 2775302413744417166,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Opponent-Adaptive",
+      "turns": 12
+    },
+    {
+      "battle": 888,
+      "seed": 637729061203371878,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Expectiminimax",
+      "turns": 11
+    },
+    {
+      "battle": 889,
+      "seed": 7880442870035440389,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Opponent-Adaptive",
+      "turns": 11
+    },
+    {
+      "battle": 890,
+      "seed": 5802664185678188484,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 891,
+      "seed": 1304561698113420825,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Opponent-Adaptive",
+      "turns": 8
+    },
+    {
+      "battle": 892,
+      "seed": 5401570847123085957,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 893,
+      "seed": 7577983394273264040,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Opponent-Adaptive",
+      "turns": 11
+    },
+    {
+      "battle": 894,
+      "seed": 6070872626996774372,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 895,
+      "seed": 848390249743842260,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": null,
+      "turns": 9
+    },
+    {
+      "battle": 896,
+      "seed": 8455274491078539142,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
+    },
+    {
+      "battle": 897,
+      "seed": 4951470122400695655,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 10
+    },
+    {
+      "battle": 898,
+      "seed": 2125891951144058916,
+      "first_agent": "Expectiminimax",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 8
+    },
+    {
+      "battle": 899,
+      "seed": 5244254032644485385,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Expectiminimax",
+      "winner": "Expectiminimax",
+      "turns": 8
+    },
+    {
+      "battle": 900,
+      "seed": 2157978334201849182,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
+    },
+    {
+      "battle": 901,
+      "seed": 13904170521116480,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 902,
+      "seed": 3819385554907875126,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 11
+    },
+    {
+      "battle": 903,
+      "seed": 4392199633835907984,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 11
+    },
+    {
+      "battle": 904,
+      "seed": 6878348290626260246,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": null,
+      "turns": 9
+    },
+    {
+      "battle": 905,
+      "seed": 784090511298289470,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
+    },
+    {
+      "battle": 906,
+      "seed": 536841073499011217,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": null,
+      "turns": 12
+    },
+    {
+      "battle": 907,
+      "seed": 3656215253601178977,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 8
+    },
+    {
+      "battle": 908,
+      "seed": 8564177183053738809,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 8
+    },
+    {
+      "battle": 909,
+      "seed": 1321956491951603439,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
+    },
+    {
+      "battle": 910,
+      "seed": 6117265847215853406,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 11
+    },
+    {
+      "battle": 911,
+      "seed": 1189361044041132010,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": null,
+      "turns": 14
+    },
+    {
+      "battle": 912,
+      "seed": 1298287902621513087,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
+    },
+    {
+      "battle": 913,
+      "seed": 2116086200383103699,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 11
+    },
+    {
+      "battle": 914,
+      "seed": 6223341137972413840,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 8
+    },
+    {
+      "battle": 915,
+      "seed": 5270406728633814307,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": null,
+      "turns": 11
+    },
+    {
+      "battle": 916,
+      "seed": 4851393107936436474,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
+    },
+    {
+      "battle": 917,
+      "seed": 6988472121940777162,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
+    },
+    {
+      "battle": 918,
+      "seed": 6761892173459273411,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 8
+    },
+    {
+      "battle": 919,
+      "seed": 6428959019300404471,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Opponent-Adaptive",
+      "turns": 12
+    },
+    {
+      "battle": 920,
+      "seed": 916352782094520969,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 10
+    },
+    {
+      "battle": 921,
+      "seed": 3168562883695446551,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 922,
+      "seed": 5363089801046227041,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 11
+    },
+    {
+      "battle": 923,
+      "seed": 719760041530797142,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Opponent-Adaptive",
+      "turns": 12
+    },
+    {
+      "battle": 924,
+      "seed": 3029803357351827207,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 10
+    },
+    {
+      "battle": 925,
+      "seed": 1222383881156711359,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 926,
+      "seed": 1090316711553869903,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 10
+    },
+    {
+      "battle": 927,
+      "seed": 6109101891752315751,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 8
+    },
+    {
+      "battle": 928,
+      "seed": 3300547368847423035,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
+    },
+    {
+      "battle": 929,
+      "seed": 8959029114406585500,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
+    },
+    {
+      "battle": 930,
+      "seed": 4247704370462723692,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 11
+    },
+    {
+      "battle": 931,
+      "seed": 1772675746273628501,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 8
+    },
+    {
+      "battle": 932,
+      "seed": 5322487961628827827,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 933,
+      "seed": 4955607097218876159,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 10
+    },
+    {
+      "battle": 934,
+      "seed": 5598284641600851126,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 935,
+      "seed": 6148742066528964057,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": null,
+      "turns": 9
+    },
+    {
+      "battle": 936,
+      "seed": 4926863988262461851,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 8
+    },
+    {
+      "battle": 937,
+      "seed": 833666722108996150,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Opponent-Adaptive",
+      "turns": 8
+    },
+    {
+      "battle": 938,
+      "seed": 6982530839667148919,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 11
+    },
+    {
+      "battle": 939,
+      "seed": 6740192492455079478,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 10
+    },
+    {
+      "battle": 940,
+      "seed": 3343725542782738506,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 10
+    },
+    {
+      "battle": 941,
+      "seed": 5022505178792821564,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
+    },
+    {
+      "battle": 942,
+      "seed": 8023660848310659073,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 943,
+      "seed": 7775642413576915390,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": null,
+      "turns": 12
+    },
+    {
+      "battle": 944,
+      "seed": 3954166037842564737,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 10
+    },
+    {
+      "battle": 945,
+      "seed": 534373376756479748,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 10
+    },
+    {
+      "battle": 946,
+      "seed": 6349445276811296941,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 10
+    },
+    {
+      "battle": 947,
+      "seed": 1501286655886167695,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 948,
+      "seed": 6847908162753421538,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": null,
+      "turns": 12
+    },
+    {
+      "battle": 949,
+      "seed": 423510981261827213,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": null,
+      "turns": 9
+    },
+    {
+      "battle": 950,
+      "seed": 5287396449974635681,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 12
+    },
+    {
+      "battle": 951,
+      "seed": 7644324437824396912,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 10
+    },
+    {
+      "battle": 952,
+      "seed": 7116374608798230824,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
+    },
+    {
+      "battle": 953,
+      "seed": 4540653913153793340,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 8
+    },
+    {
+      "battle": 954,
+      "seed": 8600407758402029385,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": null,
+      "turns": 11
+    },
+    {
+      "battle": 955,
+      "seed": 1504517646018236815,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
+    },
+    {
+      "battle": 956,
+      "seed": 5043921167304052621,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 8
+    },
+    {
+      "battle": 957,
+      "seed": 9073186569757489400,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 8
+    },
+    {
+      "battle": 958,
+      "seed": 8489474565093246267,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 8
+    },
+    {
+      "battle": 959,
+      "seed": 8181421713041194222,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
+    },
+    {
+      "battle": 960,
+      "seed": 3587708272746499679,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 8
+    },
+    {
+      "battle": 961,
+      "seed": 1333949954752257283,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 8
+    },
+    {
+      "battle": 962,
+      "seed": 204404711470693826,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 8
+    },
+    {
+      "battle": 963,
+      "seed": 5010978694155809537,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": null,
+      "turns": 12
+    },
+    {
+      "battle": 964,
+      "seed": 4252418007739078996,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
+    },
+    {
+      "battle": 965,
+      "seed": 4664458082527049303,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": null,
+      "turns": 9
+    },
+    {
+      "battle": 966,
+      "seed": 5792682575922485008,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 8
+    },
+    {
+      "battle": 967,
+      "seed": 1931504084557921601,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
+    },
+    {
+      "battle": 968,
+      "seed": 4989745115776618590,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 969,
+      "seed": 2041954290460735192,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
+    },
+    {
+      "battle": 970,
+      "seed": 1116061448927930484,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 12
+    },
+    {
+      "battle": 971,
+      "seed": 8235923427588646742,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Opponent-Adaptive",
+      "turns": 11
+    },
+    {
+      "battle": 972,
+      "seed": 7052011185395436446,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 973,
+      "seed": 2682227836059078468,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
+    },
+    {
+      "battle": 974,
+      "seed": 7370896650267232347,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 10
+    },
+    {
+      "battle": 975,
+      "seed": 1433215121769565926,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
+    },
+    {
+      "battle": 976,
+      "seed": 234684425891530836,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 977,
+      "seed": 4950440877314376152,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Opponent-Adaptive",
+      "turns": 10
+    },
+    {
+      "battle": 978,
+      "seed": 6215949463677295638,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
+    },
+    {
+      "battle": 979,
+      "seed": 6127076842621392085,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 980,
+      "seed": 8593543879042671112,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": null,
+      "turns": 8
+    },
+    {
+      "battle": 981,
+      "seed": 6987374363422980590,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": null,
+      "turns": 11
+    },
+    {
+      "battle": 982,
+      "seed": 7426756623722726960,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 12
+    },
+    {
+      "battle": 983,
+      "seed": 9038109980267140469,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Opponent-Adaptive",
+      "turns": 8
+    },
+    {
+      "battle": 984,
+      "seed": 8455889451221646881,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 8
+    },
+    {
+      "battle": 985,
+      "seed": 5838232279105755225,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Opponent-Adaptive",
+      "turns": 8
+    },
+    {
+      "battle": 986,
+      "seed": 6251051230412544487,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 987,
+      "seed": 7911978747736963622,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": null,
+      "turns": 12
+    },
+    {
+      "battle": 988,
+      "seed": 6630478021042198105,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 8
+    },
+    {
+      "battle": 989,
+      "seed": 3522599403833235383,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": null,
+      "turns": 11
+    },
+    {
+      "battle": 990,
+      "seed": 9007762442682621805,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": null,
+      "turns": 9
+    },
+    {
+      "battle": 991,
+      "seed": 3466972137649184716,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 11
+    },
+    {
+      "battle": 992,
+      "seed": 7227013062641003632,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 8
+    },
+    {
+      "battle": 993,
+      "seed": 3454530281196059695,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
+    },
+    {
+      "battle": 994,
+      "seed": 8400121155985790630,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
+    },
+    {
+      "battle": 995,
+      "seed": 9022645774198584054,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 10
+    },
+    {
+      "battle": 996,
+      "seed": 4803224386199301726,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 8
+    },
+    {
+      "battle": 997,
+      "seed": 3675865631345281488,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Nash Mixed-Strategy",
+      "turns": 9
+    },
+    {
+      "battle": 998,
+      "seed": 776128203927893878,
+      "first_agent": "Nash Mixed-Strategy",
+      "second_agent": "Opponent-Adaptive",
+      "winner": "Opponent-Adaptive",
+      "turns": 8
+    },
+    {
+      "battle": 999,
+      "seed": 3686554425786019718,
+      "first_agent": "Opponent-Adaptive",
+      "second_agent": "Nash Mixed-Strategy",
+      "winner": "Opponent-Adaptive",
+      "turns": 9
     }
   ]
 }
