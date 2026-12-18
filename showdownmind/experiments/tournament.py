@@ -15,7 +15,9 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Callable, Iterable
 
-from showdownmind.agents import Agent, ExpectiminimaxAgent, MaxDamageAgent, NashAgent, RandomAgent
+from showdownmind.agents import (
+    Agent, ExpectiminimaxAgent, MaxDamageAgent, NashAgent, OpponentAdaptiveAgent, RandomAgent,
+)
 from showdownmind.core.types import Action, BattleState, Combatant
 
 
@@ -113,12 +115,13 @@ def run_round_robin(
 
 
 def default_roster() -> tuple[AgentSpec, ...]:
-    """The four implemented engines, with fixed seedable constructors."""
+    """The implemented engines, with fixed seedable constructors."""
     return (
         AgentSpec("Random", lambda seed: RandomAgent(seed)),
         AgentSpec("Max-Damage", lambda _seed: MaxDamageAgent()),
         AgentSpec("Expectiminimax", lambda _seed: ExpectiminimaxAgent(max_depth=2, time_limit_ms=100)),
         AgentSpec("Nash Mixed-Strategy", lambda seed: NashAgent(seed=seed)),
+        AgentSpec("Opponent-Adaptive", lambda _seed: OpponentAdaptiveAgent()),
     )
 
 
@@ -146,6 +149,8 @@ def _play(number: int, seed: int, first: AgentSpec, second: AgentSpec, max_turns
         state_b = BattleState(turn, Combatant(second.name, hp_b, 240), Combatant(first.name, hp_a, 240), actions, f"{seed}-b")
         choice_a = agent_a.choose_action(state_a).action
         choice_b = agent_b.choose_action(state_b).action
+        agent_a.observe_opponent_action(choice_b)
+        agent_b.observe_opponent_action(choice_a)
         if choice_a not in actions or choice_b not in actions:
             raise ValueError("agent selected an action outside the legal action set")
         damage_a = round(choice_a.expected_damage) if rng.random() <= choice_a.accuracy else 0

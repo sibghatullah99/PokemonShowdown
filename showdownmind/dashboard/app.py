@@ -290,6 +290,8 @@ def _advance_arena(st, signature: tuple[object, ...], roster: Mapping[str, Agent
     agent_a, agent_b = st.session_state["arena_agents"]
     action_a = agent_a.choose_action(state_a).action
     action_b = agent_b.choose_action(state_b).action
+    agent_a.observe_opponent_action(action_b)
+    agent_b.observe_opponent_action(action_a)
     rng = st.session_state["arena_rng"]
     damage_a = round(action_a.expected_damage) if rng.random() <= action_a.accuracy else 0
     damage_b = round(action_b.expected_damage) if rng.random() <= action_b.accuracy else 0

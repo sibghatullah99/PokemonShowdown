@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 
-from showdownmind.core.types import BattleState, Decision
+from showdownmind.core.types import Action, BattleState, Decision
 
 
 class Agent(ABC):
@@ -15,4 +15,7 @@ class Agent(ABC):
     @abstractmethod
     def choose_action(self, state: BattleState) -> Decision:
         """Return one action from `state.legal_actions`."""
+
+    def observe_opponent_action(self, action: Action) -> None:
+        """Receive an opponent move after a turn; stateless agents can ignore it."""
 
