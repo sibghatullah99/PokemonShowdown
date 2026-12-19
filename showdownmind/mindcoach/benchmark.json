@@ -1,0 +1,37 @@
+{
+  "games": [
+    {
+      "Rival": "Random",
+      "Wins": 3,
+      "Losses": 0,
+      "Draws": 1
+    },
+    {
+      "Rival": "Max-Damage",
+      "Wins": 1,
+      "Losses": 2,
+      "Draws": 1
+    },
+    {
+      "Rival": "Expectiminimax",
+      "Wins": 0,
+      "Losses": 2,
+      "Draws": 2
+    },
+    {
+      "Rival": "Nash Mixed-Strategy",
+      "Wins": 1,
+      "Losses": 2,
+      "Draws": 1
+    },
+    {
+      "Rival": "Opponent-Adaptive",
+      "Wins": 1,
+      "Losses": 2,
+      "Draws": 1
+    }
+  ],
+  "legal": 192,
+  "median_ms": 2.644,
+  "first_ms": 107.235
+}

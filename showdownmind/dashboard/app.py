@@ -13,9 +13,11 @@ from pathlib import Path
 import plotly.graph_objects as go
 import streamlit as st
 
-from showdownmind.dashboard.arena import ACTIONS, MAX_HP, MOVES, ROSTER, Arena, Matchup
+from showdownmind.dashboard.arena import ACTIONS, HUMAN, MAX_HP, MOVES, ROSTER, Arena, Matchup
+from showdownmind.dashboard.coach import show_coach
 from showdownmind.dashboard.sample_data import demo_snapshot
 from showdownmind.experiments.tournament import run_round_robin
+from showdownmind.mindcoach.runtime import NAME, ModelError, installed, model
 
 HERE = Path(__file__).resolve().parent
 RESULTS = HERE.parents[1] / "results"
@@ -29,6 +31,8 @@ SPECIES = {
     "Lucario": ("Fighting", "Steel"),
 }
 STRATEGIES = {
+    HUMAN: "Pick an attack below the arena. The rival cannot see your current move.",
+    NAME: "Vesper scores the three legal attacks using HP and the last enemy move.",
     "Random": "Picks a legal move at random.",
     "Max-Damage": "Picks the highest damage after accounting for accuracy.",
     "Expectiminimax": "Looks ahead at rival replies, hits and misses.",
@@ -55,7 +59,7 @@ def _asset(name: str) -> str:
 
 def _header() -> None:
     css = (HERE / "style.css").read_text(encoding="utf-8")
-    css = css.replace("STADIUM_SVG", _asset("stadium.svg"))
+    css = css.replace("SUMMIT_PNG", _asset("summit.png"))
     css = css.replace("ORBITRON_TTF", _asset("Orbitron.ttf"))
     st.html(f"<style>{css}</style>")
     st.html("""
@@ -64,7 +68,7 @@ def _header() -> None:
         <i aria-hidden="true"></i>
         <span>Showdown<b>Mind</b></span>
       </div>
-      <div class="mode"><i></i>Local demo</div>
+      <div class="mode"><i></i>Local arena</div>
     </div>""")
 
 
@@ -75,6 +79,7 @@ def _title(title: str, subtitle: str) -> None:
 @st.dialog("Match settings")
 def _settings(matchup: Matchup) -> None:
     st.caption("Applying these settings starts a fresh battle.")
+    choices = [name for name in ROSTER if name != NAME or installed()]
     with st.form("match_setup", border=False):
         species, engines = [], []
         for side, col in enumerate(st.columns(2)):
@@ -87,11 +92,15 @@ def _settings(matchup: Matchup) -> None:
                         list(SPECIES).index(matchup.species[side]),
                     )
                 )
+                if side == 0 and matchup.engines[0] == HUMAN:
+                    engines.append(HUMAN)
+                    st.caption("You control this fighter.")
+                    continue
                 engines.append(
                     st.selectbox(
                         f"AI agent {side + 1}",
-                        list(ROSTER),
-                        list(ROSTER).index(matchup.engines[side]),
+                        choices,
+                        choices.index(matchup.engines[side]),
                     )
                 )
         seed = st.number_input(
@@ -102,27 +111,39 @@ def _settings(matchup: Matchup) -> None:
             1,
             help="Use the same seed to repeat the random rolls.",
         )
-        if st.form_submit_button("Start battle", type="primary", use_container_width=True):
+        if st.form_submit_button("Start battle", type="primary", width="stretch"):
             _reset(Matchup(tuple(species), tuple(engines), seed))
             st.rerun()
 
 
 def _reset(matchup: Matchup) -> None:
     st.session_state.arena = Arena(matchup)
-    st.session_state.pop("review_turn", None)
+    for key in ("review_turn", "coach_history", "battle_error", "what_if"):
+        st.session_state.pop(key, None)
 
 
-def _play(*, finish: bool = False) -> None:
+def _play(match, number, move=None, finish=False) -> None:
     arena = st.session_state.arena
-    if finish:
-        arena.finish()
-    else:
-        arena.advance()
-    st.session_state.review_turn = len(arena.turns)
+    if arena.id != match or len(arena.turns) != number or arena.ended:
+        return
+    st.session_state.pop("battle_error", None)
+    try:
+        if finish:
+            arena.finish()
+        else:
+            arena.advance(move, assist=move is None)
+    except ModelError as exc:
+        st.session_state.battle_error = str(exc)
+    if arena.turns:
+        st.session_state.review_turn = len(arena.turns)
+        st.session_state.what_if = len(arena.turns)
 
 
 def _fighter(arena: Arena, side: int) -> str:
     name = arena.matchup.species[side]
+    source = name.lower()
+    if (HERE / "assets" / (source + "-hd.png")).is_file():
+        source += "-hd"
     engine = arena.matchup.engines[side]
     hp = arena.hp[side]
     pct = 100 * hp / MAX_HP
@@ -134,9 +155,8 @@ def _fighter(arena: Arena, side: int) -> str:
         <div class="health"><div style="width:{pct}%"></div></div>
         <div class="numbers"><span>{hp} <small>/ {MAX_HP} HP</small></span>{pct:.0f}%</div>
       </div>
-      <div class="platform p{side + 1}"></div>
       <img class="sprite p{side + 1} {"fainted" if not hp else ""}"
-           src="data:image/png;base64,{_asset(name.lower() + ".png")}" alt="{name}">"""
+           src="data:image/png;base64,{_asset(source + ".png")}" alt="{name}">"""
 
 
 def _result(arena: Arena) -> str:
@@ -166,6 +186,8 @@ def _decisions(arena: Arena, turn=None) -> str:
 
 def _log(arena: Arena) -> str:
     if not arena.turns:
+        if arena.human:
+            return '<div class="entry"><b>Match ready</b><div>Pick your opening move below the fighters.</div></div>'
         return """<div class="entry"><b>Match ready</b>
           <div>Both players start with 240 HP. Select <strong>Next turn</strong>
           to reveal their first moves.</div></div>"""
@@ -187,20 +209,165 @@ def _log(arena: Arena) -> str:
 
 
 def _opening_scene() -> None:
-    st.html(f"""
+    hd = (HERE / "assets/pikachu-hd.png").is_file()
+    image = _asset("pikachu-hd.png" if hd else "pikachu.png")
+    script = (HERE / "hero.js").read_text(encoding="utf-8")
+    script += "\n".join(
+        (HERE / name).read_text(encoding="utf-8") for name in ("rig.js", "fight.js", "battle.js")
+    )
+    st.html(
+        f"""
       <section class="opening" aria-label="ShowdownMind">
         <div class="planet" aria-hidden="true"></div>
         <div class="moon" aria-hidden="true"></div>
         <div class="eyebrow">Pokémon Battle Intelligence</div>
         <div class="wordmark">SHOWDOWN<span>MIND</span></div>
-        <div class="mascot" aria-hidden="true">
-          <img src="data:image/png;base64,{_asset('pikachu.png')}" alt="">
+        <div class="mascot {"hd" if hd else ""}" role="button" tabindex="0"
+             aria-label="Move Pikachu with arrow keys or drag. Press Enter to resume roaming.">
+          <img draggable="false" src="data:image/png;base64,{image}" alt="">
         </div>
         <div class="wordmark outline" aria-hidden="true">SHOWDOWN<span>MIND</span></div>
         <a class="enter-arena" href="#battle-arena" target="_self">
           Enter Battle Arena <span aria-hidden="true">↓</span>
         </a>
-      </section>""")
+      </section><script>{script}</script>""",
+        unsafe_allow_javascript=True,
+    )
+
+
+def _modes(arena: Arena):
+    modes = {
+        "You vs Vesper": (HUMAN, NAME),
+        "You vs AI": (HUMAN, "Opponent-Adaptive"),
+        "AI vs AI": Matchup().engines,
+    }
+    selected = 2 if not arena.human else int(arena.matchup.engines[1] != NAME)
+    with st.container(key="modes"):
+        for i, (col, (label, engines)) in enumerate(zip(st.columns(3), modes.items())):
+            col.button(
+                label,
+                type="primary" if i == selected else "secondary",
+                width="stretch",
+                disabled=i == 0 and not installed(),
+                help="See Vesper for setup." if i == 0 and not installed() else None,
+                on_click=_reset if i != selected else None,
+                args=(Matchup(arena.matchup.species, engines, arena.matchup.seed),)
+                if i != selected
+                else (),
+            )
+
+
+def _stage(arena: Arena):
+    last = arena.turns[-1] if arena.turns else None
+    before = arena.turns[-2].hp if len(arena.turns) > 1 else (MAX_HP, MAX_HP)
+    frame = {
+        "key": f"{arena.id}-{len(arena.turns)}",
+        "match": arena.id,
+        "turn": len(arena.turns),
+        "error": bool(st.session_state.get("battle_error")),
+        "max": MAX_HP,
+        "before": before,
+        "hp": arena.hp,
+        "moves": [d.action.identifier for d in last.decisions] if last else [],
+        "labels": [MOVES[d.action.identifier] for d in last.decisions] if last else [],
+        "damage": last.damage if last else [],
+        "ended": arena.ended,
+    }
+    turn = max(1, len(arena.turns))
+    st.html(f"""
+      <div class="stadium {"exchange" if last else "intro"} {"manual" if arena.human else "spectator"}"
+           data-frame="{escape(json.dumps(frame))}">
+        <div class="landscape"></div>
+        <div class="turn">TURN <b>{turn:02}</b></div>
+        {_fighter(arena, 0)}{_fighter(arena, 1)}
+        <div class="winner">{_result(arena) if arena.ended else ""}</div>
+        <div class="attack-title"></div>
+      </div>""")
+
+
+def _commentary(arena):
+    if not arena.turns:
+        if arena.matchup.engines == (HUMAN, NAME):
+            return "Start fight plays for you against Vesper. Pick a move for manual control."
+        return (
+            "Start fight plays automatically. Pick a move to take control."
+            if arena.human
+            else "Start fight plays every exchange. Next turn plays just one."
+        )
+    last = arena.turns[-1]
+    if arena.matchup.engines == (HUMAN, NAME):
+        move = last.decisions[1].action.identifier
+        reply = model.reaction(move, bool(last.damage[1]), bool(last.damage[0]))
+        if arena.ended:
+            reply += " Review the match in Vesper."
+        elif arena.hp[0] <= 16:
+            reply += " Quick Jab can finish this."
+        elif arena.hp[1] <= 25:
+            reply += " One Sure Shot could knock me out."
+        return "Vesper \u00b7 " + reply
+    line = []
+    for i, d in enumerate(last.decisions):
+        name = arena.matchup.species[i]
+        result = f"hit for {last.damage[i]}" if last.damage[i] else "missed"
+        line.append(f"{name}’s {MOVES[d.action.identifier]} {result}.")
+    return " ".join(line)
+
+
+def _controls(arena):
+    number = len(arena.turns)
+    with st.container(key="moves"):
+        with st.container(key="transport"):
+            play, step, tools, reset = st.columns(
+                [1.35, 1.15, 2.8, 1], vertical_alignment="center", gap="small"
+            )
+            if arena.ended:
+                play.html('<div class="final-label">Match over</div>')
+            else:
+                play.html('<button type="button" class="start-fight">Start fight</button>')
+            step.button(
+                "Next turn",
+                key="advance_battle",
+                width="stretch",
+                disabled=arena.ended,
+                on_click=_play,
+                args=(arena.id, number),
+            )
+            tools.html("""
+                <div class="stage-tools">
+                  <button class="speed" type="button" aria-label="Playback speed">1x</button>
+                  <button class="replay" type="button">Replay</button>
+                  <button class="sound" type="button" aria-pressed="false">Sound off</button>
+                </div>""")
+            reset.button(
+                "Rematch" if arena.ended else "Reset",
+                key="reset_battle",
+                on_click=_reset,
+                args=(arena.matchup,),
+                width="stretch",
+            )
+        st.html(
+            f'<div class="callout" role="status"><b>{_result(arena)}</b> {_commentary(arena)}</div>'
+        )
+        if arena.ended:
+            return
+        if arena.human:
+            for i, (col, move) in enumerate(zip(st.columns(3), ACTIONS)):
+                col.button(
+                    f"**{MOVES[move.identifier]}**  \n{int(move.expected_damage)} DMG \u00b7 {move.accuracy:.0%}",
+                    key=f"attack_{i}",
+                    width="stretch",
+                    on_click=_play,
+                    args=(arena.id, number, move),
+                )
+        else:
+            st.button(
+                "Finish battle",
+                icon=":material/fast_forward:",
+                width="stretch",
+                on_click=_play,
+                args=(arena.id, number),
+                kwargs={"finish": True},
+            )
 
 
 def _show_arena(arena: Arena) -> None:
@@ -210,50 +377,18 @@ def _show_arena(arena: Arena) -> None:
         with title:
             st.html("""
               <div id="battle-arena" class="title">
-                <h1>Battle Arena</h1>Watch two AI agents compete, one turn at a time.
+                <h1>Battle Arena</h1>Choose your opponent or watch two agents battle.
               </div>""")
         with settings:
-            if st.button("Match settings", icon=":material/tune:", use_container_width=True):
+            if st.button("Match settings", icon=":material/tune:", width="stretch"):
                 _settings(arena.matchup)
 
+    _modes(arena)
+    if st.session_state.get("battle_error"):
+        st.error(st.session_state.battle_error)
     with st.container(key="arena"):
-        turn = len(arena.turns) + int(not arena.ended)
-        st.html(f"""
-          <div class="stadium">
-            <div class="turn">TURN <b>{turn:02}</b></div>
-            {_fighter(arena, 0)}{_fighter(arena, 1)}
-            <div class="versus" aria-hidden="true">VS</div>
-          </div>""")
-        with st.container(key="controls"):
-            state, step, finish, reset, seed = st.columns(
-                [2, 1.45, 1.55, 1.1, 2], vertical_alignment="center"
-            )
-            state.html(f'<div class="status" role="status"><i></i>{_result(arena)}</div>')
-            step.button(
-                "Next turn",
-                icon=":material/play_arrow:",
-                type="primary",
-                on_click=_play,
-                disabled=arena.ended,
-                use_container_width=True,
-            )
-            finish.button(
-                "Finish battle",
-                icon=":material/fast_forward:",
-                on_click=_play,
-                kwargs={"finish": True},
-                disabled=arena.ended,
-                use_container_width=True,
-            )
-            reset.button(
-                "Reset",
-                icon=":material/replay:",
-                on_click=_reset,
-                args=(arena.matchup,),
-                use_container_width=True,
-            )
-            seed.html(f'<div class="seed">Seed <b>{arena.matchup.seed}</b></div>')
-
+        _stage(arena)
+        _controls(arena)
     last = arena.turns[-1] if arena.turns else None
     with st.container(key="recap"):
         log, insights = st.columns(2)
@@ -266,7 +401,7 @@ def _show_arena(arena: Arena) -> None:
             st.html(_decisions(arena, last))
     with st.expander("Arena rules and moves"):
         st.write(
-            "Both agents attack simultaneously. Pokémon and types are cosmetic. "
+            "Both fighters attack simultaneously. Pokémon and types are cosmetic. "
             "A knockout ends the match. After 50 turns, the higher HP wins. Equal HP is a draw."
         )
         st.table(
@@ -326,7 +461,7 @@ def _history(series, limit, suffix="", highlight=None, start=0) -> None:
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
     )
-    st.plotly_chart(chart, use_container_width=True, config={"displayModeBar": False})
+    st.plotly_chart(chart, width="stretch", config={"displayModeBar": False})
 
 
 def _demo() -> None:
@@ -411,7 +546,7 @@ def _show_insights(arena: Arena) -> None:
 
 def _show_ai_lab() -> None:
     _title("Agent Lab", "Compare two agents in a seeded match using the tournament rules.")
-    choices = list(ROSTER)
+    choices = [name for name in ROSTER if name != NAME or installed()]
     with st.container(border=True):
         left, right, seed_col = st.columns([2, 2, 1])
         first = left.selectbox("First agent", choices, index=2)
@@ -424,9 +559,13 @@ def _show_ai_lab() -> None:
             st.warning("Choose two different agents.")
             return
         if st.button("Run match", icon=":material/play_arrow:", type="primary"):
-            result = run_round_robin(
-                (ROSTER[first], ROSTER[second]), battles_per_pair=1, seed=seed, max_turns=100
-            )
+            try:
+                result = run_round_robin(
+                    (ROSTER[first], ROSTER[second]), battles_per_pair=1, seed=seed, max_turns=100
+                )
+            except ModelError as exc:
+                st.error(str(exc))
+                return
             st.session_state.sparring_result = (config, result.battles[0])
         previous, game = st.session_state.get("sparring_result", (None, None))
         if previous == config:
@@ -497,13 +636,13 @@ def _show_results() -> None:
         xaxis={"ticksuffix": "%" if key == "win_rate" else ""},
         yaxis={"autorange": "reversed"},
     )
-    st.plotly_chart(chart, use_container_width=True, config={"displayModeBar": False})
+    st.plotly_chart(chart, width="stretch", config={"displayModeBar": False})
     with st.expander("Leaderboard details"):
-        st.dataframe(rows, hide_index=True, use_container_width=True)
+        st.dataframe(rows, hide_index=True, width="stretch")
     ablations, _ = _load_results("ablations")
     if ablations:
         with st.expander("Search-depth ablation"):
-            st.dataframe(ablations, hide_index=True, use_container_width=True)
+            st.dataframe(ablations, hide_index=True, width="stretch")
     if battles:
         st.markdown("#### Head-to-head record")
         left, right = st.columns(2)
@@ -524,7 +663,7 @@ def _show_results() -> None:
         b.metric("Losses", len(games) - wins - draws)
         c.metric("Draws", draws)
         with st.expander("Individual matches"):
-            st.dataframe(games, hide_index=True, use_container_width=True)
+            st.dataframe(games, hide_index=True, width="stretch")
 
 
 def main() -> None:
@@ -533,11 +672,12 @@ def main() -> None:
     )
     _header()
     if "arena" not in st.session_state:
-        _reset(Matchup())
+        _reset(Matchup(engines=(HUMAN, NAME if installed() else "Opponent-Adaptive")))
     arena = st.session_state.arena
-    battle, analysis, lab, results = st.tabs(
+    battle, coach, analysis, lab, results = st.tabs(
         [
             ":material/swords: Battle Arena",
+            ":material/psychology: Vesper",
             ":material/neurology: AI Insights",
             ":material/science: Agent Lab",
             ":material/leaderboard: Results",
@@ -545,6 +685,9 @@ def main() -> None:
     )
     with battle:
         _show_arena(arena)
+    with coach:
+        _title("Vesper", "Ask about a move, review your match or explore a team.")
+        show_coach(arena)
     with analysis:
         _show_insights(arena)
     with lab:

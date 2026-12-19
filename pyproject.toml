@@ -14,7 +14,8 @@ authors = [
 ]
 
 [project.optional-dependencies]
-dashboard = ["streamlit>=1.40", "plotly>=5.24"]
+dashboard = ["streamlit>=1.68", "plotly>=5.24", "numpy>=2.0"]
+train = ["torch==2.9.1", "numpy>=2.0"]
 showdown = ["poke-env>=0.10"]
 science = ["numpy>=2.0", "scipy>=1.14"]
 dev = ["pytest>=8.0", "ruff>=0.8"]
@@ -32,6 +33,7 @@ include = ["showdownmind*"]
 
 [tool.setuptools.package-data]
 "showdownmind.dashboard" = [
-  "style.css", "assets/*.png", "assets/*.svg", "assets/Orbitron.ttf", "assets/Orbitron-OFL.txt",
+  "style.css", "*.js", "assets/*.json", "assets/*.png", "assets/*.svg", "assets/Orbitron.ttf", "assets/Orbitron-OFL.txt",
 ]
+"showdownmind.mindcoach" = ["*.npz", "*.json", "*.csv"]
 

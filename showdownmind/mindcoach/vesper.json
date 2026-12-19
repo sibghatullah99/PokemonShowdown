@@ -1,0 +1,47 @@
+{
+  "model": "Vesper",
+  "seed": 2026,
+  "layers": 3,
+  "heads": 4,
+  "width": 128,
+  "window": 24,
+  "parameters": 420608,
+  "steps": 1400,
+  "train": {
+    "battle": 2880,
+    "dex": 14899,
+    "recap": 10
+  },
+  "training_sha256": "b81a4c0632420f8420fc507cd50295e87b9e18c3906998e2dc13c0c4b171e8f0",
+  "initial": {
+    "battle": {
+      "correct": 14,
+      "total": 30
+    },
+    "dex": {
+      "correct": 5,
+      "total": 12
+    }
+  },
+  "reference": {
+    "battle": {
+      "correct": 30,
+      "total": 30
+    },
+    "dex": {
+      "correct": 12,
+      "total": 12
+    }
+  },
+  "held_out": {
+    "battle": {
+      "correct": 960,
+      "total": 960
+    },
+    "dex": {
+      "correct": 1887,
+      "total": 1887
+    }
+  },
+  "sha256": "5bde060ac90033a595fc9cde67ed3f14efd0f41f64b0f2f0c0509fa495439b79"
+}
