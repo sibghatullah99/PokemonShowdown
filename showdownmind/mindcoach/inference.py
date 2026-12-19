@@ -4,8 +4,6 @@ import hashlib
 import json
 from functools import lru_cache
 
-import numpy as np
-
 from showdownmind.mindcoach.corpus import LABELS, commentary, encode, reason, recap
 from showdownmind.mindcoach.prompts import HERE, KEYS, prompt
 
@@ -18,12 +16,20 @@ class ModelError(RuntimeError):
 
 
 def softmax(x):
+    import numpy as np
+
     scores = np.exp(x - x.max(axis=-1, keepdims=True))
     return scores / scores.sum(axis=-1, keepdims=True)
 
 
 class Decoder:
     def __init__(self, path):
+        # Classic arena policies can run without the dashboard extras.
+        try:
+            import numpy as np
+        except ModuleNotFoundError as exc:
+            raise ModelError("Install the dashboard extras to enable Vesper.") from exc
+
         with np.load(path, allow_pickle=False) as archive:
             self.weights = {k: archive[k] for k in archive.files}
         self.words = self.weights.pop("tokens").tolist()
@@ -34,6 +40,8 @@ class Decoder:
         self.mask = np.triu(np.full((self.window, self.window), -np.inf, dtype=np.float32), 1)
 
     def logits(self, text):
+        import numpy as np
+
         tokens, numbers = encode(text, self.ids)
         n = len(tokens)
         if n > self.window:

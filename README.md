@@ -32,8 +32,8 @@ The source proposal and guide are retained in this repository for traceability.
 
 ## Quick start (Milestone 2)
 
-Use Python 3.11 or newer. No third-party packages are required for the current
-milestone.
+Use Python 3.11 or newer. The core simulator works with the standard library.
+Install the dev or dashboard extras to include the NumPy-based Vesper tests.
 
 ```powershell
 python -m unittest discover -s tests -v

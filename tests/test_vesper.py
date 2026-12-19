@@ -1,7 +1,10 @@
 """Exercise the actual shipped checkpoint and the simulator together."""
 
 import json
+import subprocess
+import sys
 import unittest
+from importlib.util import find_spec
 from unittest.mock import patch
 
 from showdownmind.dashboard.arena import ACTIONS, HUMAN, Arena, Matchup
@@ -12,6 +15,20 @@ from showdownmind.mindcoach.prompts import KEYS, examples, prompt, teacher
 from showdownmind.mindcoach.runtime import NAME, installed
 
 
+class CoreTests(unittest.TestCase):
+    def test_classic_arena_without_site_packages(self):
+        script = """
+from showdownmind.dashboard.arena import Arena, Matchup
+from showdownmind.mindcoach.runtime import installed
+assert not installed()
+arena = Arena(Matchup(engines=("Random", "Max-Damage")))
+arena.advance()
+assert len(arena.turns) == 1
+"""
+        subprocess.run([sys.executable, "-S", "-c", script], check=True)
+
+
+@unittest.skipUnless(find_spec("numpy"), "Vesper tests require the dashboard or dev extras")
 class VesperTests(unittest.TestCase):
     def test_reference_scores_match_the_bundled_report(self):
         self.assertTrue(installed())

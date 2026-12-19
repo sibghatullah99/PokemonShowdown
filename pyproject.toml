@@ -18,7 +18,7 @@ dashboard = ["streamlit>=1.68", "plotly>=5.24", "numpy>=2.0"]
 train = ["torch==2.9.1", "numpy>=2.0"]
 showdown = ["poke-env>=0.10"]
 science = ["numpy>=2.0", "scipy>=1.14"]
-dev = ["pytest>=8.0", "ruff>=0.8"]
+dev = ["pytest>=8.0", "ruff>=0.8", "numpy>=2.0"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

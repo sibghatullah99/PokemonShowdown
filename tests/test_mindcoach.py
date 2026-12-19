@@ -113,7 +113,10 @@ class PlayerTests(unittest.TestCase):
         arena.advance(ACTIONS[0])
         history = arena.turns.copy()
         self.assertEqual(retrieve(arena, "What should I play next?")[0], "Next move")
-        with patch.object(model, "ask", return_value=[0, 0, 1]) as ask:
+        with (
+            patch.object(model, "ask", return_value=[0, 0, 1]) as ask,
+            patch.object(model, "explain", return_value=""),
+        ):
             answer = suggest(arena)
         self.assertIn("Sure Shot", answer)
         self.assertIn("199 HP", answer)
