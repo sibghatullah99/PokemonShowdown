@@ -73,10 +73,21 @@ the same HP, status, and boost ideas used by the hand-built evaluator.
 
 ```powershell
 pip install -e ".[dashboard]"
-streamlit run showdownmind/dashboard/app.py
+python -m streamlit run showdownmind/dashboard/app.py
 ```
 
-The dashboard runs in demo mode without a server. For local battles, install
+Run from the repository root to load the dashboard theme. In **Battle Arena**,
+open **Match settings** to choose the agents, Pokémon and random seed. Use
+**Next turn** to step through the match or **Finish battle** to resolve it.
+The offline arena gives both agents the same three moves. Pokémon and types
+are cosmetic.
+
+**AI Insights** lets you review either agent's decisions and HP history for
+each completed turn. The separate Rotom-Wash example illustrates opponent
+beliefs and win probabilities. **Agent Lab** runs a single seeded tournament
+match, and **Results** reads saved tournament files.
+
+For local Showdown battles, install
 `.[showdown]`, start your own Showdown server, and use
 `showdownmind.integration.build_local_player(...)`. The adapter has no
 public-server configuration.
