@@ -3,12 +3,11 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Callable, Mapping, Sequence
 
 from showdownmind.core.types import Combatant
-
 
 FeatureVector = Mapping[str, float]
 
@@ -41,7 +40,7 @@ class LinearValueFunction:
         Path(path).write_text(json.dumps(self.weights, indent=2, sort_keys=True), encoding="utf-8")
 
     @classmethod
-    def load(cls, path: str | Path) -> "LinearValueFunction":
+    def load(cls, path: str | Path) -> LinearValueFunction:
         weights = json.loads(Path(path).read_text(encoding="utf-8"))
         if not isinstance(weights, dict) or not all(isinstance(value, (int, float)) for value in weights.values()):
             raise ValueError("weight file must contain a JSON object of numeric values")

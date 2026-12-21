@@ -1,7 +1,4 @@
-"""Small deterministic simulator used only for offline tests and demos.
-
-It is not a replacement for the Pokemon Showdown battle engine.
-"""
+"""Run deterministic turns for offline tests and demos."""
 
 from __future__ import annotations
 

@@ -1,14 +1,14 @@
-"""Deterministic supervised language corpus. Only the answer tokens incur loss."""
+"""Build repeatable training examples for Vesper."""
 
 import csv
 from itertools import combinations, product
 from random import Random
 
+from showdownmind.core.rules import MAX_HP
 from showdownmind.mindcoach.prompts import DEX, HERE, KEYS, compare_prompt, prompt, teacher
 
 STATS = ("hp", "attack", "defense", "special-attack", "special-defense", "speed")
 LABELS = ("a", "b", "c")
-TITLES = ("Quick Jab", "Power Strike", "Sure Shot")
 COMMENTS = (
     ("My Quick Jab landed.",),
     ("My Power Strike connected.", "My Power Strike missed."),
@@ -46,18 +46,14 @@ def species_rows():
 
 def corpus():
     rng = Random(2026)
-    # Keep all original test species out of the expanded training set as well.
+    # Keep the original test species out of training.
     reserved = set(list(DEX)[::4])
-    for target in range(1, 241):
+    hp_values = range(1, MAX_HP + 1)
+    for target in hp_values:
+        answer = KEYS[teacher(target)] + " " + reason(target)
         for last in ("none", *KEYS):
-            for hp in rng.sample(range(1, 241), 4):
-                label = KEYS[teacher(target)]
-                yield (
-                    "battle",
-                    target % 4 == 0,
-                    prompt(hp, target, last),
-                    label + " " + reason(target),
-                )
+            for hp in rng.sample(hp_values, 4):
+                yield ("battle", target % 4 == 0, prompt(hp, target, last), answer)
     for row in species_rows():
         test = row["name"] in reserved or int(row["species_id"]) % 10 == 0
         seen = set()

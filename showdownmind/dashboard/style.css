@@ -5,7 +5,7 @@
   font-display: swap;
 }
 
-/* Midnight surfaces, silver structure and electric gold accents. */
+/* Theme */
 .stApp {
   --midnight: #09090f;
   --panel: #19191f;
@@ -70,7 +70,7 @@
 [role="dialog"] [data-testid="stFormSubmitButton"] button { color: #13120e; background: #ffd43b; }
 .stApp .stButton button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* Opening scene. The two wordmark layers share the same position and type. */
+/* Keep both title layers aligned. */
 .opening {
   --center: 46%;
   position: relative; isolation: isolate; overflow: hidden;
@@ -148,7 +148,7 @@
 .enter-arena:focus-visible { outline: 3px solid white; outline-offset: 5px; }
 #battle-arena { scroll-margin-top: 24px; }
 @media (prefers-reduced-motion: no-preference) {
-  /* Streamlit scrolls its main panel when following the arena link. */
+  /* The arena link scrolls the main panel. */
   .stMain, [data-testid="stMain"] { scroll-behavior: smooth; }
   .enter-arena { transition: background-color .2s ease; }
   .enter-arena span { transition: transform .2s ease; }
@@ -351,7 +351,7 @@
 }
 
 
-/* Keep the full-bleed opening inside the browser's scrollport. */
+/* Prevent horizontal scrolling. */
 .stMain { overflow-x: clip; }
 .stApp [data-testid="stFormSubmitButton"] button[kind*="primary" i] { color:#13120e; font-weight:700; }
 .st-key-suggestions [data-testid="stHorizontalBlock"] { flex-wrap:nowrap; gap:6px; }
@@ -364,8 +364,7 @@
 }
 
 
-/* Summit arena. The camera moves the scenery and the canvas together.
-   The score and playback controls stay in screen coordinates. */
+/* Move the arena camera while the score and controls stay fixed. */
 .stadium .landscape {
   position:absolute; inset:0; transform-origin:0 0;
   background:#0a0c14 url("data:image/png;base64,SUMMIT_PNG") center bottom/cover;

@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Mapping
 
 
 def _normalise(weights: Mapping[str, float]) -> dict[str, float]:
@@ -20,13 +20,7 @@ def _normalise(weights: Mapping[str, float]) -> dict[str, float]:
 
 
 class BayesianBelief:
-    """A categorical distribution updated by Bayes' rule.
-
-    `update` receives P(observation | hypothesis) for every hypothesis, then
-    returns the posterior distribution. The caller supplies likelihoods because
-    the meaning of an observation (a revealed move, damage range, or item cue)
-    differs by battle context.
-    """
+    """Update each hypothesis using the likelihood of the observation."""
 
     def __init__(self, prior: Mapping[str, float]) -> None:
         self._probabilities = _normalise(prior)
@@ -58,25 +52,20 @@ class BayesianBelief:
 
 @dataclass(frozen=True, slots=True)
 class SpeciesUsagePrior:
-    """Move/item frequency priors for one species, in an interchangeable format."""
+    """Move and item frequencies for one species."""
 
     moves: Mapping[str, float]
     items: Mapping[str, float]
 
 
 class UsagePriorStore:
-    """Load normalized usage priors from a local JSON export.
-
-    The format deliberately does not depend on a particular Smogon generation
-    file. A data-refresh script can later convert an official usage export to
-    this format while the AI code stays unchanged.
-    """
+    """Look up usage priors by species name."""
 
     def __init__(self, priors: Mapping[str, SpeciesUsagePrior]) -> None:
         self._priors = {species.lower(): prior for species, prior in priors.items()}
 
     @classmethod
-    def from_json(cls, path: str | Path) -> "UsagePriorStore":
+    def from_json(cls, path: str | Path) -> UsagePriorStore:
         raw = json.loads(Path(path).read_text(encoding="utf-8"))
         if not isinstance(raw, dict):
             raise ValueError("usage-prior file must contain a JSON object")

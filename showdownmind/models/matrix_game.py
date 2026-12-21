@@ -1,18 +1,11 @@
-"""Zero-sum matrix-game representation and equilibrium solver.
-
-SciPy's linear programming solver is used when it is installed. A small support
-enumeration solver is included so the course project and its tests remain
-runnable without external packages. The fallback is appropriate for the small
-(usually <= 4 x 4) move matrices used by this project, not huge games.
-"""
+"""Solve zero-sum games with SciPy or support enumeration."""
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from itertools import combinations
 from math import isclose
-from typing import Sequence
-
 
 _TOLERANCE = 1e-8
 
@@ -80,7 +73,7 @@ class ZeroSumNashSolver:
             return None
         row_strategy = self._normalise(tuple(float(value) for value in result.x[:-1]))
         value = float(result.x[-1])
-        # Solve the opponent's dual separately to expose both strategies.
+        # Solve the dual for the opponent's strategy.
         opponent = linprog(
             [0.0] * columns + [1.0],
             A_ub=[list(game.values[row]) + [-1.0] for row in range(rows)],

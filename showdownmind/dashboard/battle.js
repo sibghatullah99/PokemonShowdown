@@ -1,6 +1,5 @@
 (() => {
-  // The Python app owns every turn. The transport only requests another one
-  // once both attacks finish, and only while the arena is on screen.
+  // Request the next turn once both attacks finish and the arena is visible.
   const state=window.duelPlayer ||= {speed:1, auto:false, audio:false, beat:0};
   state.listeners?.abort();
   state.listeners=new AbortController();

@@ -1,4 +1,4 @@
-"""Train Vesper from independent random weights, export a portable NumPy checkpoint."""
+"""Train Vesper from scratch and save its weights for NumPy."""
 
 import argparse
 import hashlib
@@ -151,7 +151,7 @@ def run(resume):
         (WORK / "initial.json").write_text(json.dumps(meta["initial"]))
     then = time.perf_counter()
     for step in range(start + 1, STEPS + 1):
-        # Short batches for the three tasks avoid computing unused padding.
+        # Batch similar lengths to reduce padding.
         group = groups[(0, 1, 1, 0, 1, 2, 1, 0, 1, 1)[(step - 1) % 10]]
         batch = group[torch.randint(len(group), (BATCH,))]
         n = int((y[batch] != -100).sum(-1).max() + starts[batch[0]])

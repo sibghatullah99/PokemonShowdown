@@ -1,15 +1,10 @@
-"""Time-limited expectiminimax for the project's simplified battle model.
-
-At every ply it explores MAX (our move), MIN (opponent reply), and chance
-(hit/miss) nodes. Alpha-beta pruning is applied at MAX/MIN nodes; chance nodes
-remain fully evaluated so expectations are mathematically sound.
-"""
+"""Search moves and replies, averaging over hits and misses."""
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, replace
 from time import perf_counter
-from typing import Callable
 
 from showdownmind.agents.base import Agent
 from showdownmind.core.types import Action, BattleState, Combatant, Decision
@@ -45,12 +40,7 @@ OpponentActionProvider = Callable[[BattleState], tuple[Action, ...]]
 
 
 class ExpectiminimaxAgent(Agent):
-    """Searches a simplified sequential approximation of a simultaneous turn.
-
-    In Milestone 3, the sequential MIN reply will be complemented by a Nash
-    solver for genuinely simultaneous moves. Until then, this gives us a
-    conservative, measurable look-ahead baseline.
-    """
+    """Assume the opponent picks the strongest reply to each move."""
 
     name = "Expectiminimax"
 

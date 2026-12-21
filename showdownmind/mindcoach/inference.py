@@ -1,4 +1,4 @@
-"""Pure NumPy inference for the Vesper causal decoder. No network or torch needed."""
+"""Run Vesper locally with NumPy."""
 
 import hashlib
 import json
@@ -24,7 +24,7 @@ def softmax(x):
 
 class Decoder:
     def __init__(self, path):
-        # Classic arena policies can run without the dashboard extras.
+        # Keep NumPy optional for classic agents.
         try:
             import numpy as np
         except ModuleNotFoundError as exc:
@@ -56,7 +56,7 @@ class Decoder:
             return centered / scale * w[key + ".weight"] + w[key + ".bias"]
 
         def linear(a, key):
-            # Small, short sequences. Avoid starting a BLAS thread pool per token.
+            # Avoid starting BLAS threads for each token.
             return np.einsum("ij,kj->ik", a, w[key + ".weight"]) + w[key + ".bias"]
 
         size = self.width // self.heads
@@ -104,7 +104,7 @@ class LocalModel:
 
     def explain(self, hp, target, last, choice):
         token, _, sentence = decoder().generate(prompt(hp, target, last)).partition(" ")
-        # Reject inconsistent language without changing the action prediction.
+        # Keep the move even if its explanation fails validation.
         return sentence if token == choice and sentence == reason(target) else ""
 
     @staticmethod

@@ -76,10 +76,14 @@ def _title(title: str, subtitle: str) -> None:
     st.html(f'<div class="title"><h1>{title}</h1>{subtitle}</div>')
 
 
+def _available_agents() -> list[str]:
+    return [name for name in ROSTER if name != NAME or installed()]
+
+
 @st.dialog("Match settings")
 def _settings(matchup: Matchup) -> None:
     st.caption("Applying these settings starts a fresh battle.")
-    choices = [name for name in ROSTER if name != NAME or installed()]
+    choices = _available_agents()
     with st.form("match_setup", border=False):
         species, engines = [], []
         for side, col in enumerate(st.columns(2)):
@@ -173,7 +177,7 @@ def _decisions(arena: Arena, turn=None) -> str:
     for side, engine in enumerate(arena.matchup.engines):
         detail = STRATEGIES[engine]
         if turn:
-            # Expand the agents' internal identifiers to the names shown in the log.
+            # Use the same move names as the buttons.
             detail = re.sub(
                 r"\b(quick|heavy|precise)\b", lambda m: MOVES[m[0]], turn.decisions[side].rationale
             )
@@ -188,8 +192,8 @@ def _log(arena: Arena) -> str:
     if not arena.turns:
         if arena.human:
             return '<div class="entry"><b>Match ready</b><div>Pick your opening move below the fighters.</div></div>'
-        return """<div class="entry"><b>Match ready</b>
-          <div>Both players start with 240 HP. Select <strong>Next turn</strong>
+        return f"""<div class="entry"><b>Match ready</b>
+          <div>Both players start with {MAX_HP} HP. Select <strong>Next turn</strong>
           to reveal their first moves.</div></div>"""
     entries = []
     for turn in reversed(arena.turns):
@@ -241,19 +245,24 @@ def _modes(arena: Arena):
         "You vs AI": (HUMAN, "Opponent-Adaptive"),
         "AI vs AI": Matchup().engines,
     }
-    selected = 2 if not arena.human else int(arena.matchup.engines[1] != NAME)
+    if arena.human:
+        selected = "You vs Vesper" if arena.matchup.engines[1] == NAME else "You vs AI"
+    else:
+        selected = "AI vs AI"
+
     with st.container(key="modes"):
-        for i, (col, (label, engines)) in enumerate(zip(st.columns(3), modes.items())):
+        for col, (label, engines) in zip(st.columns(len(modes)), modes.items()):
+            active = label == selected
+            disabled = engines[1] == NAME and not installed()
+            matchup = Matchup(arena.matchup.species, engines, arena.matchup.seed)
             col.button(
                 label,
-                type="primary" if i == selected else "secondary",
+                type="primary" if active else "secondary",
                 width="stretch",
-                disabled=i == 0 and not installed(),
-                help="See Vesper for setup." if i == 0 and not installed() else None,
-                on_click=_reset if i != selected else None,
-                args=(Matchup(arena.matchup.species, engines, arena.matchup.seed),)
-                if i != selected
-                else (),
+                disabled=disabled,
+                help="See Vesper for setup." if disabled else None,
+                on_click=None if active else _reset,
+                args=() if active else (matchup,),
             )
 
 
@@ -546,7 +555,7 @@ def _show_insights(arena: Arena) -> None:
 
 def _show_ai_lab() -> None:
     _title("Agent Lab", "Compare two agents in a seeded match using the tournament rules.")
-    choices = [name for name in ROSTER if name != NAME or installed()]
+    choices = _available_agents()
     with st.container(border=True):
         left, right, seed_col = st.columns([2, 2, 1])
         first = left.selectbox("First agent", choices, index=2)

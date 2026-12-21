@@ -1,5 +1,4 @@
-// Joint positions and contours are in the supplied 475-square sprite coordinates.
-// Positive angles swing the forward limbs up. Both sides share a left-facing rig.
+// Both sides use a 475px left-facing rig. Positive angles raise the front limbs.
 window.createDuelRig = (() => {
   const profiles = {
     Pikachu: {
@@ -47,8 +46,7 @@ window.createDuelRig = (() => {
     },
   };
 
-  // Partition each original at its joints once. Leave an overlapping root at
-  // each pivot so the parts remain joined through a swing.
+  // Overlap the joints so swinging limbs stay connected.
   function boneLayer(img, path) {
     const layer=document.createElement("canvas");
     layer.width=layer.height=img.naturalWidth;

@@ -3,19 +3,18 @@
 from __future__ import annotations
 
 import random
-from typing import Callable
+from collections.abc import Callable
 
 from showdownmind.agents.base import Agent
 from showdownmind.agents.expectiminimax import OpponentActionProvider
 from showdownmind.core.types import Action, BattleState, Decision
 from showdownmind.models.matrix_game import PayoffMatrix, ZeroSumNashSolver
 
-
 PayoffFunction = Callable[[BattleState, Action, Action], float]
 
 
 def expected_damage_difference(_state: BattleState, ours: Action, theirs: Action) -> float:
-    """Milestone 3 default payoff; later models can supply a richer function."""
+    """Score a turn by the net damage we expect to deal."""
     return ours.expected_value - theirs.expected_value
 
 

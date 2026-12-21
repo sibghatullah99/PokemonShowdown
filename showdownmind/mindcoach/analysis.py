@@ -4,7 +4,7 @@ import re
 from collections import Counter
 
 from showdownmind.core.types import BattleState, Combatant
-from showdownmind.dashboard.arena import ACTIONS, MAX_HP, MOVES, Arena
+from showdownmind.dashboard.arena import ACTIONS, MAX_HP, MOVES, TURN_LIMIT, Arena
 from showdownmind.mindcoach.corpus import STATS, species_rows
 from showdownmind.mindcoach.prompts import DEX, HERE, compare_prompt, teacher
 from showdownmind.mindcoach.runtime import MindCoach, model
@@ -171,8 +171,8 @@ def retrieve(arena, question, lineup=()):
         )
     if any(w in query for w in ("rules", "accuracy", "damage", "quick", "power", "sure")):
         return "Arena rules", (
-            "Both attacks resolve simultaneously. Each starts with 240 HP. "
+            f"Both attacks resolve simultaneously. Each starts with {MAX_HP} HP. "
             "Quick Jab deals 16 at 100% accuracy, Power Strike 34 at 75%, Sure Shot 25 at 92%. "
-            "A knockout ends the battle. At 50 turns higher HP wins. Ties are draws."
+            f"A knockout ends the battle. At {TURN_LIMIT} turns higher HP wins. Ties are draws."
         )
     return "Live arena", summary(arena)

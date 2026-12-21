@@ -1,5 +1,4 @@
-// Hand-timed animation tracks. Both sides use the server's resolved moves and rolls.
-// Units are CSS pixels and seconds, independent of the display refresh rate.
+// Animate the resolved moves in CSS pixels and seconds.
 window.createFight = (stage, data, fighters, sound) => {
   const canvas=document.createElement("canvas");
   canvas.className="combat";
@@ -15,7 +14,7 @@ window.createFight = (stage, data, fighters, sound) => {
   const ease=x=>{ x=clamp(x);return x*x*(3-2*x); };
   const out=x=>1-(1-clamp(x))**3;
   const mix=(a,b,t)=>a+(b-a)*t;
-  // Deterministic particles also reproduce when Replay is pressed.
+  // Seed particles so replays look the same.
   const noise=n=>{ const z=sin(145.13*n+1.89)*43572.731;return z-Math.floor(z); };
   let w,h,floor,unit,dpr,small;
   const bars=[1,2].map(n=>{
@@ -306,8 +305,7 @@ window.createFight = (stage, data, fighters, sound) => {
     return {x:home(i),y:floor-(floating?unit*(.06+.028*sin(clock*3+i)):0),
             guard:0,strike:0,hit:0,spin:0};
   }
-  // Wind-up, contact and recovery times. The opponent can retaliate even on
-  // the knockout turn because combat is simultaneous in the simulator.
+  // Both moves resolve together, even on a knockout.
   let tracks=[],length=0,ending=0;
   const cues=new Set();
   function start() {
@@ -382,7 +380,7 @@ window.createFight = (stage, data, fighters, sound) => {
       const airborne=sin(Math.PI*flight)*height;
       a.y-=airborne+unit*(heavy ? .11:.026)*attack+height*.54*sin(Math.PI*recovery);
       if(heavy) {
-        // Different fighting styles share the same travel and contact times.
+        // All styles share the same impact timing.
         const leap=sin(Math.PI*flight);
         if(f.name==="Charizard")a.spin=-.47*leap;
         if(f.name==="Pikachu")a.spin=-.28*leap+.18*attack;
@@ -432,7 +430,7 @@ window.createFight = (stage, data, fighters, sound) => {
     vista.style.transform="translate3d("+panX+"px,"+panY+"px,0) scale("+zoom+")";
     vista.style.opacity=1-dim;
 
-    // Midground atmosphere, contact shadows and energy behind the fighters.
+    // Draw shadows and effects behind the fighters.
     c.save();
     c.translate(panX,panY);c.scale(zoom,zoom);
     for(let k=0;k < 40;k++) {
