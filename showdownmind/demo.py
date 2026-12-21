@@ -1,7 +1,11 @@
-"""Run a framework-free smoke demo for Milestone 1."""
+"""Compare the agents on the same offline turn."""
 
 from showdownmind.agents import (
-    ExpectiminimaxAgent, MaxDamageAgent, NashAgent, OpponentAdaptiveAgent, RandomAgent,
+    ExpectiminimaxAgent,
+    MaxDamageAgent,
+    NashAgent,
+    OpponentAdaptiveAgent,
+    RandomAgent,
 )
 from showdownmind.core.types import Action, BattleState, Combatant
 

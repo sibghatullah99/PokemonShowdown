@@ -1,4 +1,4 @@
-"""Hand-crafted, inspectable position evaluation for Milestone 2."""
+"""Score battle positions using weighted features."""
 
 from __future__ import annotations
 
@@ -15,12 +15,7 @@ class EvaluationWeights:
 
 
 class PositionEvaluator:
-    """Scores a visible position from the player's perspective.
-
-    Positive values favour us; negative values favour the opponent. Later TD
-    learning will tune these same feature weights instead of replacing the
-    evaluator interface.
-    """
+    """Positive scores favor the player. Negative scores favor the opponent."""
 
     _harmful_statuses = frozenset({"brn", "par", "psn", "tox", "slp", "frz"})
 

@@ -1,10 +1,4 @@
-"""A small, documented damage estimator for look-ahead.
-
-The live game remains authoritative. This model estimates only the parts useful
-for teaching search: attacking stats, STAB, type effectiveness, accuracy, and a
-bounded damage roll. It deliberately excludes abilities, items, weather, and
-special move effects.
-"""
+"""Estimate damage without items, abilities, or weather."""
 
 from __future__ import annotations
 
@@ -46,8 +40,7 @@ class DamageCalculator:
         if type_effectiveness < 0:
             raise ValueError("type_effectiveness cannot be negative")
 
-        # Integer flooring mirrors the shape of the official formula without
-        # claiming exact game-engine parity.
+        # Round down at each step of the base damage formula.
         base = ((2 * level // 5 + 2) * power * attack // defense) // 50 + 2
         modifier = (1.5 if stab else 1.0) * type_effectiveness * (1.5 if critical else 1.0)
         maximum = max(1, int(base * modifier)) if type_effectiveness else 0

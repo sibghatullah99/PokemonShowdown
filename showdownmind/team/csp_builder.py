@@ -1,16 +1,12 @@
-"""A small CSP team builder using backtracking, MRV, and forward checking.
-
-This is intentionally a teaching-scale builder. The local Showdown adapter can
-later feed it a complete legality catalogue; the solver itself is independent of
-any particular generation or tier.
-"""
+"""Build teams with backtracking and forward checking."""
 
 from __future__ import annotations
 
 import json
+from collections import Counter
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Iterable
 
 
 @dataclass(frozen=True, slots=True)
@@ -49,13 +45,7 @@ class BuilderStatistics:
 
 
 class CSPTeamBuilder:
-    """Select a legal, diverse team from a supplied candidate catalogue.
-
-    Each team slot is a CSP variable. At each recursive step, minimum remaining
-    values (MRV) picks the unfilled slot with the fewest currently viable
-    candidates. Forward checking discards branches that can no longer satisfy
-    coverage or type-diversity constraints.
-    """
+    """Find a team that meets the coverage, type, and weakness limits."""
 
     def __init__(self, candidates: Iterable[PokemonCandidate], constraints: TeamConstraints | None = None) -> None:
         self.candidates = tuple(candidates)
@@ -68,33 +58,29 @@ class CSPTeamBuilder:
 
     def build(self) -> tuple[PokemonCandidate, ...]:
         self.statistics = BuilderStatistics()
-        result = self._search(remaining_slots=tuple(range(self.constraints.team_size)), selected=())
+        result = self._search((), self._domain(()))
         if result is None:
             raise ValueError("no team satisfies the supplied constraints")
         return result
 
     def _search(
-        self, *, remaining_slots: tuple[int, ...], selected: tuple[PokemonCandidate, ...]
+        self, selected: tuple[PokemonCandidate, ...], available: tuple[PokemonCandidate, ...]
     ) -> tuple[PokemonCandidate, ...] | None:
-        if not remaining_slots:
-            return selected if self._complete_valid(selected) else None
-
-        domains = {slot: self._domain(selected) for slot in remaining_slots}
-        if any(not domain for domain in domains.values()):
+        if len(selected) == self.constraints.team_size:
+            return selected if self._can_complete(selected) else None
+        if not available:
             self.statistics.forward_prunes += 1
             return None
-        # MRV. Slots are symmetric today, but retaining them as variables lets
-        # us add role-specific slots later without changing search machinery.
-        slot = min(remaining_slots, key=lambda candidate_slot: (len(domains[candidate_slot]), candidate_slot))
-        next_slots = tuple(current for current in remaining_slots if current != slot)
 
-        for candidate in self._ordered_domain(domains[slot], selected):
+        # All slots share a domain, so MRV always picks the first open slot.
+        for candidate in self._ordered_domain(available, selected):
             self.statistics.nodes_explored += 1
             next_selected = selected + (candidate,)
-            if not self._forward_check(next_selected, len(next_slots)):
+            next_available = self._domain(next_selected)
+            if not self._can_complete(next_selected + next_available):
                 self.statistics.forward_prunes += 1
                 continue
-            result = self._search(remaining_slots=next_slots, selected=next_selected)
+            result = self._search(next_selected, next_available)
             if result is not None:
                 return result
         self.statistics.backtracks += 1
@@ -102,63 +88,53 @@ class CSPTeamBuilder:
 
     def _domain(self, selected: tuple[PokemonCandidate, ...]) -> tuple[PokemonCandidate, ...]:
         chosen = {candidate.name.lower() for candidate in selected}
-        return tuple(candidate for candidate in self.candidates if candidate.name.lower() not in chosen and self._locally_valid(selected, candidate))
+        return tuple(
+            candidate for candidate in self.candidates
+            if candidate.name.lower() not in chosen and self._locally_valid(selected, candidate)
+        )
 
     def _ordered_domain(
         self, domain: tuple[PokemonCandidate, ...], selected: tuple[PokemonCandidate, ...]
     ) -> tuple[PokemonCandidate, ...]:
         missing = self.constraints.required_coverage - self._coverage(selected)
-        # Least-constraining value: prefer candidates that cover currently
-        # missing targets and add types, while keeping output reproducible.
+        types = self._types(selected)
+        # Prefer missing coverage, then new types.
         return tuple(
             sorted(
                 domain,
                 key=lambda candidate: (
                     -len(candidate.offensive_coverage & missing),
-                    -len(candidate.types - self._types(selected)),
+                    -len(candidate.types - types),
                     candidate.name.lower(),
                 ),
             )
         )
 
     def _locally_valid(self, selected: tuple[PokemonCandidate, ...], candidate: PokemonCandidate) -> bool:
-        weakness_counts: dict[str, int] = {}
-        for member in selected + (candidate,):
-            for weakness in member.weaknesses:
-                weakness_counts[weakness] = weakness_counts.get(weakness, 0) + 1
-        return all(count <= self.constraints.max_shared_weakness for count in weakness_counts.values())
+        counts = Counter(
+            weakness for member in selected + (candidate,) for weakness in member.weaknesses
+        )
+        return all(count <= self.constraints.max_shared_weakness for count in counts.values())
 
-    def _forward_check(self, selected: tuple[PokemonCandidate, ...], slots_left: int) -> bool:
-        available = self._domain(selected)
-        if len(available) < slots_left:
-            return False
-        future_coverage = self._coverage(selected) | set().union(
-            *(candidate.offensive_coverage for candidate in available)
-        ) if available else self._coverage(selected)
-        if not self.constraints.required_coverage <= future_coverage:
-            return False
-        current_types = self._types(selected)
-        potential_types = current_types | set().union(*(candidate.types for candidate in available)) if available else current_types
-        return len(potential_types) >= self.constraints.min_distinct_types
-
-    def _complete_valid(self, selected: tuple[PokemonCandidate, ...]) -> bool:
+    def _can_complete(self, pool: tuple[PokemonCandidate, ...]) -> bool:
+        """Check whether the pool can cover all team requirements."""
         return (
-            len(selected) == self.constraints.team_size
-            and self.constraints.required_coverage <= self._coverage(selected)
-            and len(self._types(selected)) >= self.constraints.min_distinct_types
+            len(pool) >= self.constraints.team_size
+            and self.constraints.required_coverage <= self._coverage(pool)
+            and len(self._types(pool)) >= self.constraints.min_distinct_types
         )
 
     @staticmethod
     def _coverage(selected: tuple[PokemonCandidate, ...]) -> set[str]:
-        return set().union(*(candidate.offensive_coverage for candidate in selected)) if selected else set()
+        return {target for member in selected for target in member.offensive_coverage}
 
     @staticmethod
     def _types(selected: tuple[PokemonCandidate, ...]) -> set[str]:
-        return set().union(*(candidate.types for candidate in selected)) if selected else set()
+        return {kind for member in selected for kind in member.types}
 
 
 def load_catalog(path: str | Path) -> tuple[PokemonCandidate, ...]:
-    """Load a portable candidate catalogue for offline construction."""
+    """Read team candidates from a JSON file."""
     records = json.loads(Path(path).read_text(encoding="utf-8"))
     if not isinstance(records, list):
         raise ValueError("team catalogue must contain a JSON array")

@@ -1,4 +1,4 @@
-"""Vesper tab. Keep verified facts visible separately from generated text."""
+"""Show match facts alongside Vesper commentary."""
 
 import json
 from collections import Counter
@@ -16,6 +16,7 @@ from showdownmind.mindcoach.analysis import (
     summary,
     team,
 )
+from showdownmind.mindcoach.inference import REPORT
 from showdownmind.mindcoach.prompts import DEX, HERE
 from showdownmind.mindcoach.runtime import ModelError, installed
 
@@ -177,7 +178,7 @@ def _dex():
                 st.error(str(exc))
 
 
-def _training():
+def _training(info):
     with st.expander("Model, training and evaluation"):
         st.write(
             "Vesper is a small causal transformer trained from random weights. "
@@ -185,9 +186,7 @@ def _training():
             "It also generates short move explanations and match reactions. "
             "The app checks the text against the rules and reads other facts directly from the log, team solver and Pokédex."
         )
-        report = HERE / "vesper.json"
-        if report.exists():
-            info = json.loads(report.read_text(encoding="utf-8"))
+        if info is not None:
             st.caption(
                 f"{info['parameters']:,} trainable parameters · {info['layers']} layers · "
                 f"{info['heads']} heads · {info['steps']:,} training steps"
@@ -222,12 +221,12 @@ def _training():
 
 
 def show_coach(arena):
+    report = json.loads(REPORT.read_text(encoding="utf-8")) if REPORT.is_file() else None
     if not installed():
         st.info(
             "Reference mode · Restore the Vesper weights and report to enable local predictions."
         )
     else:
-        report = json.loads((HERE / "vesper.json").read_text(encoding="utf-8"))
         st.html(f"""
         <div class="vesper-strip">
           <b>VESPER <span>01</span></b>
@@ -244,4 +243,4 @@ def show_coach(arena):
     with left:
         with st.container(border=True):
             _chat(arena, lineup)
-        _training()
+        _training(report)

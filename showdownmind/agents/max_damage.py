@@ -10,7 +10,7 @@ class MaxDamageAgent(Agent):
     name = "Max-Damage"
 
     def choose_action(self, state: BattleState) -> Decision:
-        # max preserves first action on a tie, making experiments deterministic.
+        # Ties go to the first move.
         action = max(state.legal_actions, key=lambda candidate: candidate.expected_value)
         return Decision(
             action=action,

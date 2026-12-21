@@ -1,14 +1,10 @@
-"""Minimal, framework-independent representation of a decision turn.
-
-This is intentionally smaller than a complete Pokemon battle. It is the testable
-contract used by our AI engines; Milestone 6 will populate it from poke-env.
-"""
+"""Battle data shared by the agents and simulator."""
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Mapping
 
 
 class ActionKind(str, Enum):
@@ -18,7 +14,7 @@ class ActionKind(str, Enum):
 
 @dataclass(frozen=True, slots=True)
 class Action:
-    """A legal choice the agent may send to the battle adapter."""
+    """A move or switch the player can choose."""
 
     identifier: str
     kind: ActionKind = ActionKind.MOVE
@@ -28,7 +24,7 @@ class Action:
 
     @property
     def expected_value(self) -> float:
-        """Damage adjusted for accuracy; used only by the baseline agent."""
+        """Average damage including misses."""
         return self.expected_damage * self.accuracy
 
 
@@ -53,7 +49,7 @@ class Combatant:
 
 @dataclass(frozen=True, slots=True)
 class BattleState:
-    """Information visible to the player when it must choose an action."""
+    """What the player knows before choosing a move."""
 
     turn: int
     active: Combatant
@@ -73,7 +69,7 @@ class BattleState:
 
 @dataclass(frozen=True, slots=True)
 class Decision:
-    """An action plus data the dashboard and experiment logger can display."""
+    """The chosen action and the reasoning shown in the dashboard."""
 
     action: Action
     rationale: str

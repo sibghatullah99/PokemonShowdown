@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Mapping
 
 from showdownmind.models.bayes_opponent import BayesianOpponentModel, UsagePriorStore
 from showdownmind.models.hmm_strategy import BattleObservation, StrategyHMM

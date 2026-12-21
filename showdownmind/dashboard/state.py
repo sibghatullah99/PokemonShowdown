@@ -1,8 +1,8 @@
 """Dependency-free telemetry schema shared by a battle player and dashboard."""
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from threading import RLock
-from typing import Mapping
 
 
 @dataclass(frozen=True, slots=True)

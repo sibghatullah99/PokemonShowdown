@@ -1,4 +1,4 @@
-"""A stateful policy that adjusts its risk tolerance to observed opponent habits."""
+"""Track the opponent's move choices."""
 
 from __future__ import annotations
 
@@ -10,13 +10,7 @@ from showdownmind.core.types import Action, BattleState, Decision
 
 
 class OpponentAdaptiveAgent(Agent):
-    """Learn the rival's move frequency and adapt between safe and risky attacks.
-
-    The simplified battle model has no move-specific type or status interactions,
-    so this policy adapts its risk tolerance to the opponent's predicted damage:
-    it favors reliable damage when safe and high-variance attacks when a likely
-    incoming hit makes a knockout race urgent.
-    """
+    """Adjust risk based on predicted damage and remaining HP."""
 
     name = "Opponent-Adaptive"
 
@@ -43,8 +37,7 @@ class OpponentAdaptiveAgent(Agent):
         predicted_incoming = confidence * predicted_incoming + (1 - confidence) * prior_mean
 
         urgency = min(1.0, predicted_incoming / max(1, state.active.hp))
-        # A threatened agent accepts variance in exchange for a chance to finish
-        # the opponent; otherwise it discounts moves whose damage swings widely.
+        # Take more risks as incoming damage rises.
         risk_penalty = 0.25 - 0.8 * urgency
         scores = {
             action.identifier: action.expected_value
@@ -52,7 +45,8 @@ class OpponentAdaptiveAgent(Agent):
             for action in actions
         }
         selected = max(actions, key=lambda action: scores[action.identifier])
-        exp_scores = {key: math.exp((value - max(scores.values())) / 10) for key, value in scores.items()}
+        best = max(scores.values())
+        exp_scores = {key: math.exp((value - best) / 10) for key, value in scores.items()}
         score_total = sum(exp_scores.values())
         strategy = {key: value / score_total for key, value in exp_scores.items()}
         most_likely = max(probabilities, key=probabilities.get)
