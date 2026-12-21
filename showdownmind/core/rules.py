@@ -14,11 +14,13 @@ def battle_states(
     turn: int, names: tuple[str, str], hp: tuple[int, int], battle_id: str
 ) -> tuple[BattleState, BattleState]:
     """Show each player the board before either move resolves."""
-    first = Combatant(names[0], hp[0], MAX_HP)
-    second = Combatant(names[1], hp[1], MAX_HP)
+    # Each player gets a separate copy of the fighters' stat boosts.
+    def fighter(side: int) -> Combatant:
+        return Combatant(names[side], hp[side], MAX_HP)
+
     return (
-        BattleState(turn, first, second, ACTIONS, f"{battle_id}-a"),
-        BattleState(turn, second, first, ACTIONS, f"{battle_id}-b"),
+        BattleState(turn, fighter(0), fighter(1), ACTIONS, f"{battle_id}-a"),
+        BattleState(turn, fighter(1), fighter(0), ACTIONS, f"{battle_id}-b"),
     )
 
 
